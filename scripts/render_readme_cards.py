@@ -7,13 +7,19 @@
 
 GitHub serves README images through <img>, so each SVG must be fully self-contained:
 no scripts, no external requests. Animation is CSS keyframes + SMIL; fonts are subset
-WOFF files embedded as base64 data URIs. Everything settles to its final state under
+WOFF files embedded as base64 data URIs. Every card is drawn twice, dark and light, and
+the README picks one with <picture>. Everything settles to its final state under
 prefers-reduced-motion.
+
+The hero background is the "ink in water" shader from the Mahjong roguelike
+(assets/shaders/ink.gdshader), ported to numpy. Its time axis is bent into a circle so
+the frames loop seamlessly, and the frames crossfade inside the SVG.
 """
 from __future__ import annotations
 
 import base64
 import datetime as dt
+import io
 import json
 import math
 import os
@@ -22,20 +28,22 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import numpy as np
+from PIL import Image
+
 # ---------------------------------------------------------------- config
 LOGIN = "zkp6c4vr89-coder"
 NAME = "Nandhu"
 TAGLINE = "Computer Science student at UNM."
 BLURB = "I build games, ASCII art tools and small bots."
 CHIPS = ["Semenyih, Malaysia", "ascii.studio", "Godot · Python · JS · C"]
-# Featured repos, in order. Swap freely; descriptions/languages are fetched live.
+# Featured repos, in order, with an accent key from the theme. Descriptions/languages are fetched live.
 FEATURED = [
-    ("mahjong-roguelike", "#f2b84b"),
-    ("ascii-studio-web", "#56d4dd"),
-    ("Moola", "#7ee787"),
-    ("tiktok-xhs-signing-analysis", "#b392f0"),
+    ("mahjong-roguelike", "amber"),
+    ("ascii-studio-web", "cyan"),
+    ("Moola", "green"),
+    ("tiktok-xhs-signing-analysis", "violet"),
 ]
-
 # GitHub's linguist counts exported web builds; show the language the project is written in.
 LANG_OVERRIDE = {"mahjong-roguelike": "GDScript"}
 
@@ -45,13 +53,25 @@ DATA = ROOT / "data" / "profile.json"
 FONTS = ROOT / "fonts"
 STATIC = os.environ.get("STATIC") == "1"
 
-INK = "#0f1216"
-PAPER = "#ece8df"
-MUTED = "#8b919c"
-LINE = "#262b33"
-CYAN = "#56d4dd"
-AMBER = "#f2b84b"
-CORAL = "#ff7b72"
+THEMES = {
+    "dark": dict(
+        bg="#0f1216", text="#ece8df", body="#c9c5bc", muted="#8b919c", line="#262b33", bar="#2a313b",
+        cyan="#56d4dd", amber="#f2b84b", coral="#ff7b72", violet="#b392f0", green="#7ee787",
+        levels=["#181c23", "#173843", "#1b5f6b", "#2a95a3", "#56d4dd"],
+        # ink shader colours: base, swirl, accent left, accent right
+        ink=[(0.12, 0.15, 0.19), (0.035, 0.04, 0.05), (0.09, 0.36, 0.40), (0.38, 0.19, 0.50)],
+        scrim=0.5,
+    ),
+    "light": dict(
+        bg="#faf8f3", text="#1c1f24", body="#3d4148", muted="#6b7079", line="#e2ddd2", bar="#dcd6ca",
+        cyan="#0f8a96", amber="#b7791f", coral="#cf3f4f", violet="#7353c2", green="#2f9e44",
+        levels=["#ece8df", "#c3e5e8", "#82cbd2", "#3aa7b3", "#0f8a96"],
+        ink=[(0.985, 0.97, 0.935), (0.84, 0.82, 0.77), (0.62, 0.85, 0.88), (0.86, 0.76, 0.95)],
+        scrim=0.6,
+    ),
+}
+T: dict = THEMES["dark"]
+
 LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "HTML": "#e34c26",
                "C": "#a8b9cc", "TeX": "#3D6117", "Rust": "#dea584", "GDScript": "#355570"}
 
@@ -78,6 +98,7 @@ query($login: String!) {
     repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) { totalCount }
     contributionsCollection {
       totalCommitContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
@@ -91,12 +112,22 @@ query($login: String!) {
 
 
 def fetch() -> dict:
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    # PROFILE_TOKEN (a fine-grained PAT of the profile owner) lets private contributions count;
+    # the Action's own GITHUB_TOKEN only sees public ones.
+    token = os.environ.get("PROFILE_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
-        raise RuntimeError("set GH_TOKEN or GITHUB_TOKEN (or OFFLINE=1)")
+        raise RuntimeError("set PROFILE_TOKEN, GH_TOKEN or GITHUB_TOKEN (or OFFLINE=1)")
     u = gql(QUERY, {"login": LOGIN}, token)["user"]
     cal = u["contributionsCollection"]["contributionCalendar"]
     repos = {n["name"]: n for n in u["pinned"]["nodes"]}
+
+    def repo(name: str) -> dict:
+        n = repos.get(name) or {}
+        return {"description": n.get("description") or "",
+                "url": n.get("url") or f"https://github.com/{LOGIN}/{name}",
+                "stars": n.get("stargazerCount", 0),
+                "language": (n.get("primaryLanguage") or {}).get("name") or ""}
+
     return {
         "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "created_at": u["createdAt"],
@@ -104,12 +135,7 @@ def fetch() -> dict:
         "total_contributions": cal["totalContributions"],
         "total_commits": u["contributionsCollection"]["totalCommitContributions"],
         "weeks": [[[d["date"], d["contributionCount"]] for d in w["contributionDays"]] for w in cal["weeks"]],
-        "repos": {name: {
-            "description": (repos.get(name) or {}).get("description") or "",
-            "url": (repos.get(name) or {}).get("url") or f"https://github.com/{LOGIN}/{name}",
-            "stars": (repos.get(name) or {}).get("stargazerCount", 0),
-            "language": ((repos.get(name) or {}).get("primaryLanguage") or {}).get("name") or "",
-        } for name, _ in FEATURED},
+        "repos": {name: repo(name) for name, _ in FEATURED},
     }
 
 
@@ -118,15 +144,69 @@ def streaks(days: list[tuple[str, int]]) -> tuple[int, int]:
     for _, c in days:
         run = run + 1 if c else 0
         longest = max(longest, run)
-    cur = 0
     seq = list(days)
-    if seq and seq[-1][1] == 0:  # today not yet counted: start from yesterday
+    if seq and seq[-1][1] == 0:  # today not counted yet: start from yesterday
         seq = seq[:-1]
+    cur = 0
     for _, c in reversed(seq):
         if not c:
             break
         cur += 1
     return longest, cur
+
+
+# ---------------------------------------------------------------- ink swirl (port of ink.gdshader)
+def _hash(x, y):
+    v = np.sin(x * 127.1 + y * 311.7) * 43758.5453
+    return v - np.floor(v)
+
+
+def _vnoise(x, y):
+    ix, iy = np.floor(x), np.floor(y)
+    fx, fy = x - ix, y - iy
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a, b = _hash(ix, iy), _hash(ix + 1, iy)
+    c, d = _hash(ix, iy + 1), _hash(ix + 1, iy + 1)
+    return (a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fy
+
+
+def _fbm(x, y):
+    v, amp = 0.0, 0.5
+    for _ in range(4):
+        v = v + amp * _vnoise(x, y)
+        x, y = x * 2.03 + 1.7, y * 2.03 + 9.2
+        amp *= 0.5
+    return v
+
+
+def ink_frames(w: int, h: int, n: int, colors) -> list[str]:
+    """Seamlessly looping frames of the ink shader, as WebP data URIs."""
+    base, swirl, acc_l, acc_r = (np.array(c) for c in colors)
+    gx, gy = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
+    ux, uy = gx * (w / h) * 1.6, gy * 1.6
+    accent = acc_l[None, None, :] * (1 - gx[..., None]) + acc_r[None, None, :] * gx[..., None]
+    out = []
+    for k in range(n):
+        th = 2 * math.pi * k / n
+        # the shader's linear time offsets, bent onto circles so frame n == frame 0
+        o = [(0.45 * math.cos(th + p), 0.45 * math.sin(th + p)) for p in (0.0, 1.9, 3.7, 5.1)]
+        qx = _fbm(ux + o[0][0], uy + o[0][1])
+        qy = _fbm(ux + 5.2 + o[1][0], uy + 1.3 + o[1][1])
+        rx = _fbm(ux + 3 * qx + 1.7 + o[2][0], uy + 3 * qy + 9.2 + o[2][1])
+        ry = _fbm(ux + 3 * qx + 8.3 + o[3][0], uy + 3 * qy + 2.8 + o[3][1])
+        f = _fbm(ux + 3.5 * rx, uy + 3.5 * ry)
+        # same mix as the shader, with its ranges stretched so the swirl still reads on a small card
+        m = np.clip(f * f * 3.2, 0, 1)
+        m = (np.clip((m - 0.3) / 0.7, 0, 1) ** 1.4)[..., None]
+        c = base * (1 - m) + swirl * m
+        lq = np.clip((np.hypot(qx, qy) - 0.6) / 0.3, 0, 1)
+        a = (lq * lq * (3 - 2 * lq) * 0.8)[..., None]
+        c = c * (1 - a) + accent * a
+        img = Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8), "RGB")
+        buf = io.BytesIO()
+        img.save(buf, "WEBP", quality=88, method=6)
+        out.append("data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode())
+    return out
 
 
 # ---------------------------------------------------------------- svg helpers
@@ -146,20 +226,18 @@ def font_css(body: str) -> str:
     return "".join(out)
 
 
-BASE_CSS = f"""
-.serif{{font-family:'Serif',Georgia,serif}} .mono{{font-family:'Mono',ui-monospace,Menlo,monospace}}
-.paper{{fill:{PAPER}}} .muted{{fill:{MUTED}}}
-@keyframes rise{{from{{opacity:0;transform:translateY(14px)}}}}
-@keyframes fade{{from{{opacity:0}}}}
-@keyframes grow{{from{{transform:scaleY(0)}}}}
-@keyframes pop{{from{{opacity:0;transform:scale(.2)}}}}
-@keyframes swing{{from{{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}}}
-@keyframes type{{from{{transform:scaleX(0)}}}}
-@keyframes blink{{50%{{opacity:0}}}}
-@keyframes reveal{{0%,99%{{opacity:0}}}}
-@keyframes drift{{to{{transform:translateX(-50%)}}}}
-@keyframes pulse{{0%{{opacity:.9;transform:scale(1)}}100%{{opacity:0;transform:scale(2.6)}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}} .smil{{display:none}}}}
+BASE_CSS = """
+.serif{font-family:'Serif',Georgia,serif} .mono{font-family:'Mono',ui-monospace,Menlo,monospace}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes swing{from{opacity:0;transform:translateY(14px)}}
+@keyframes type{from{transform:scaleX(0)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes reveal{0%,99%{opacity:0}}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important} .smil{display:none}}
 """
 
 
@@ -170,8 +248,10 @@ def svg(w: int, h: int, body: str, extra_css: str = "", label: str = "") -> str:
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>'
             f"<style>{font_css(body)}{css}</style>"
-            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{INK}" stroke="{LINE}" stroke-width="1.5"/>'
-            f"{body}</svg>")
+            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{T["bg"]}"/>'
+            f"{body}"
+            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="none" stroke="{T["line"]}" stroke-width="1.5"/>'
+            f"</svg>")
 
 
 def anim(name: str, dur: float, delay: float, origin: str = "center", extra: str = "") -> str:
@@ -180,21 +260,24 @@ def anim(name: str, dur: float, delay: float, origin: str = "center", extra: str
             f'transform-box:fill-box;transform-origin:{origin};{extra}"')
 
 
-def count_up(x: float, y: float, value: int, start: float, cls: str, attrs: str = "", frames: int = 18,
-             step: float = 0.05) -> str:
-    """Odometer-style count-up with SMIL <set>, ending on a CSS-revealed final value."""
+def count_up(x: float, y: float, value: int, start: float, attrs: str, frames: int = 16,
+             step: float = 0.045) -> str:
+    """Count-up with SMIL <set>, ending on a CSS-revealed final value (shown alone under reduced motion)."""
     end = start + frames * step
-    parts = [f'<g class="smil">']
+    parts = ['<g class="smil">']
     for i in range(frames):
         v = round(value * (1 - (1 - (i + 1) / (frames + 1)) ** 3))
         t0, t1 = start + i * step, start + (i + 1) * step
-        parts.append(f'<text x="{x}" y="{y}" class="{cls}" {attrs} opacity="0">{v}'
+        parts.append(f'<text x="{x}" y="{y}" {attrs} opacity="0">{v}'
                      f'<set attributeName="opacity" to="1" begin="{t0:.3f}s"/>'
                      f'<set attributeName="opacity" to="0" begin="{t1:.3f}s"/></text>')
     parts.append("</g>")
-    parts.append(f'<text x="{x}" y="{y}" class="{cls}" {attrs} '
-                 f'style="animation:reveal {end:.3f}s both">{value}</text>')
+    parts.append(f'<text x="{x}" y="{y}" {attrs} style="animation:reveal {end:.3f}s both">{value}</text>')
     return "".join(parts)
+
+
+def mon(date: str) -> str:
+    return dt.date.fromisoformat(date).strftime("%b").lower()
 
 
 # ---------------------------------------------------------------- cards
@@ -213,7 +296,6 @@ def ascii_sphere(rows: int, cols: int) -> list[str]:
             x = (c - cols / 2 + 0.5) / (cols / 2) * 1.15
             y = (r - rows / 2 + 0.5) / (rows / 2) * 1.15
             ch = " "
-            # tilted ring
             ry = y - x * 0.28
             ring = (x / 1.1) ** 2 + (ry / 0.24) ** 2
             d2 = x * x + y * y
@@ -221,7 +303,7 @@ def ascii_sphere(rows: int, cols: int) -> list[str]:
                 z = math.sqrt(0.62 - d2)
                 b = max(0.0, (x * lx + y * ly + z * lz) / math.sqrt(0.62))
                 ch = RAMP[min(len(RAMP) - 1, 1 + int(b * (len(RAMP) - 1.01)))]
-                if 0.78 < ring < 1.0 and ry > 0:  # ring passes in front of the lower half
+                if 0.78 < ring < 1.0 and ry > 0:
                     ch = "~"
             elif 0.72 < ring < 1.05:
                 ch = "-" if ring > 0.9 else "="
@@ -230,132 +312,145 @@ def ascii_sphere(rows: int, cols: int) -> list[str]:
     return out
 
 
-def hero(d: dict) -> str:
+INK_W, INK_H, INK_N, INK_LOOP = 168, 64, 20, 30.0  # frame size, frame count, loop seconds
+
+
+def hero(d: dict, frames: list[str]) -> str:
     W, H = 840, 320
     b = []
-    b.append(f'<defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">'
-             f'<stop offset="0" stop-color="{PAPER}"/><stop offset=".42" stop-color="{PAPER}"/>'
-             f'<stop offset=".5" stop-color="{AMBER}"/><stop offset=".58" stop-color="{PAPER}"/>'
-             f'<stop offset="1" stop-color="{PAPER}"/>'
-             + ("" if STATIC else '<animateTransform attributeName="gradientTransform" type="translate" '
-                'values="-1 0;1 0" dur="1.6s" begin="1.1s" fill="freeze"/>')
-             + '</linearGradient>'
-             f'<linearGradient id="art" x1="0" x2="1" y1="0" y2="1">'
-             f'<stop offset="0" stop-color="{CYAN}"/><stop offset=".55" stop-color="#b392f0"/>'
-             f'<stop offset="1" stop-color="{CORAL}"/>'
-             + ("" if STATIC else '<animateTransform attributeName="gradientTransform" type="rotate" '
-                'values="0 .5 .5;360 .5 .5" dur="14s" repeatCount="indefinite"/>')
-             + '</linearGradient>'
-             f'<clipPath id="typeclip"><rect x="40" y="40" width="250" height="30" '
-             f'{anim("type", 1.0, 0.2, "left", "animation-timing-function:steps(17)")}/></clipPath></defs>')
-    # prompt line, typed in
-    b.append(f'<g clip-path="url(#typeclip)"><text x="44" y="62" class="mono" font-size="15" fill="{CYAN}">'
-             f'~/{escape(NAME.lower())} $ <tspan class="paper">whoami</tspan></text></g>')
-    b.append(f'<rect x="220" y="49" width="9" height="17" fill="{CYAN}" '
+    defs = (f'<clipPath id="card"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16"/></clipPath>'
+            f'<linearGradient id="scrim" x1="0" x2="1"><stop offset="0" stop-color="{T["bg"]}" stop-opacity="{T["scrim"]}"/>'
+            f'<stop offset=".55" stop-color="{T["bg"]}" stop-opacity="{T["scrim"] * 0.45:.2f}"/>'
+            f'<stop offset="1" stop-color="{T["bg"]}" stop-opacity="0"/></linearGradient>'
+            f'<linearGradient id="shine" x1="0" x2="1" y1="0" y2="0">'
+            f'<stop offset="0" stop-color="{T["text"]}"/><stop offset=".42" stop-color="{T["text"]}"/>'
+            f'<stop offset=".5" stop-color="{T["amber"]}"/><stop offset=".58" stop-color="{T["text"]}"/>'
+            f'<stop offset="1" stop-color="{T["text"]}"/>'
+            + ("" if STATIC else '<animateTransform attributeName="gradientTransform" type="translate" '
+               'values="-1 0;1 0" dur="1.6s" begin="1.1s" fill="freeze"/>')
+            + '</linearGradient>'
+            f'<linearGradient id="art" x1="0" x2="1" y1="0" y2="1">'
+            f'<stop offset="0" stop-color="{T["cyan"]}"/><stop offset=".55" stop-color="{T["violet"]}"/>'
+            f'<stop offset="1" stop-color="{T["coral"]}"/>'
+            + ("" if STATIC else '<animateTransform attributeName="gradientTransform" type="rotate" '
+               'values="0 .5 .5;360 .5 .5" dur="14s" repeatCount="indefinite"/>')
+            + '</linearGradient>'
+            f'<clipPath id="typeclip"><rect x="40" y="40" width="250" height="30" '
+            f'{anim("type", 1.0, 0.2, "left", "animation-timing-function:steps(17)")}/></clipPath>')
+    b.append(f"<defs>{defs}</defs>")
+    # ink swirl: frame 0 always underneath, the rest crossfade over it in a loop
+    n = len(frames)
+    step = INK_LOOP / n
+    b.append(f'<g clip-path="url(#card)" style="animation:fade 1.2s both">')
+    for i, uri in enumerate(frames):
+        style = "" if i == 0 else (f' opacity="0" style="animation:xf {INK_LOOP}s linear '
+                                   f'{i * step - INK_LOOP:.2f}s infinite"')
+        b.append(f'<image href="{uri}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"{style}/>')
+    b.append(f'<rect width="{W}" height="{H}" fill="url(#scrim)"/></g>')
+    # the frame 0 -> frame 1 crossfade wraps into frame n-1 -> frame 0 because frame 0 is the base layer
+    p1, p2 = 100 / n, 200 / n
+    xf = f"@keyframes xf{{0%{{opacity:0}}{p1:.3f}%{{opacity:1}}{p2:.3f}%{{opacity:0}}100%{{opacity:0}}}}"
+
+    b.append(f'<g clip-path="url(#typeclip)"><text x="44" y="62" class="mono" font-size="15" fill="{T["cyan"]}">'
+             f'~/{escape(NAME.lower())} $ <tspan fill="{T["text"]}">whoami</tspan></text></g>')
+    b.append(f'<rect x="220" y="49" width="9" height="17" fill="{T["cyan"]}" '
              f'style="animation:blink 1s steps(1) 1.2s 4 both"/>')
-    # name
     b.append(f'<text x="38" y="166" class="serif" font-size="108" fill="url(#shine)" letter-spacing="-2" '
              f'{anim("rise", 0.9, 0.55)}>{escape(NAME)}</text>')
-    b.append(f'<text x="42" y="212" class="serif" font-style="italic" font-size="27" fill="{AMBER}" '
+    b.append(f'<text x="42" y="212" class="serif" font-style="italic" font-size="27" fill="{T["amber"]}" '
              f'{anim("rise", 0.8, 0.85)}>{escape(TAGLINE)}</text>')
-    b.append(f'<text x="42" y="246" class="serif" font-size="21" fill="{MUTED}" '
+    b.append(f'<text x="42" y="246" class="serif" font-size="21" fill="{T["body"]}" '
              f'{anim("rise", 0.8, 1.0)}>{escape(BLURB)}</text>')
-    # chips
     x = 42
     for i, chip in enumerate(CHIPS):
         w = 22 + len(chip) * 7.8
         b.append(f'<g {anim("pop", 0.5, 1.25 + i * 0.12, "left")}>'
-                 f'<rect x="{x}" y="270" width="{w:.0f}" height="26" rx="13" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
-                 f'<text x="{x + 11}" y="288" class="mono" font-size="13" fill="{PAPER}">{escape(chip)}</text></g>')
+                 f'<rect x="{x}" y="270" width="{w:.0f}" height="26" rx="13" fill="{T["bg"]}" fill-opacity=".55" '
+                 f'stroke="{T["line"]}" stroke-width="1.5"/>'
+                 f'<text x="{x + 11}" y="288" class="mono" font-size="13" fill="{T["text"]}">{escape(chip)}</text></g>')
         x += w + 10
-    # ascii art, printed row by row
     rows = ascii_sphere(24, 46)
-    b.append('<g class="mono" font-size="11" fill="url(#art)" xml:space="preserve">')
+    b.append('<g class="mono" font-size="11" fill="url(#art)">')
     for i, row in enumerate(rows):
         if row.strip():
             b.append(f'<text x="520" y="{40 + i * 10.6:.1f}" style="white-space:pre;animation:fade .25s '
                      f'{0.3 + i * 0.045:.3f}s both">{escape(row)}</text>')
     b.append("</g>")
-    return svg(W, H, "".join(b), label=f"{NAME}: {TAGLINE} {BLURB}")
+    return svg(W, H, "".join(b), extra_css=xf, label=f"{NAME}: {TAGLINE} {BLURB}")
 
 
 def stats(d: dict) -> str:
-    W, H = 840, 240
+    W, H = 840, 252
     days = [(dd, c) for w in d["weeks"] for dd, c in w]
     longest, current = streaks(days)
-    b = [f'<text x="36" y="44" class="mono" font-size="13" fill="{MUTED}">// activity · last 12 months</text>']
-    items = [("contributions", d["total_contributions"], CYAN), ("commits", d["total_commits"], AMBER),
-             ("longest streak", longest, CORAL), ("current streak", current, "#7ee787")]
-    for i, (label, val, col) in enumerate(items):
-        cx, cy = 36 + (i % 2) * 190, 108 + (i // 2) * 92
-        delay = 0.25 + i * 0.15
-        b.append(f'<g {anim("rise", 0.7, delay)}>'
-                 f'<circle cx="{cx + 5}" cy="{cy - 44}" r="4" fill="{col}"/>'
-                 f'<circle cx="{cx + 5}" cy="{cy - 44}" r="4" fill="none" stroke="{col}" '
-                 f'style="transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out {delay + 0.6:.2f}s 3 both"/>'
-                 f'<text x="{cx + 16}" y="{cy - 40}" class="mono" font-size="12" fill="{MUTED}">{label}</text></g>')
-        suffix = " d" if "streak" in label else ""
-        b.append(count_up(cx, cy, val, delay + 0.2, "serif", f'font-size="52" fill="{PAPER}"'))
-        if suffix:
-            b.append(f'<text x="{cx + 28 * len(str(val)) + 6}" y="{cy}" class="serif" font-style="italic" '
-                     f'font-size="22" fill="{MUTED}" {anim("fade", 0.4, delay + 1.1)}>{"day" if val == 1 else "days"}</text>')
-    # monthly bars
-    months: dict[str, int] = {}
-    for dd, c in days:
-        months[dd[:7]] = months.get(dd[:7], 0) + c
-    keys = sorted(months)[-6:]
-    vals = [months[k] for k in keys]
-    top = max(vals) or 1
-    best = vals.index(max(vals))
-    x0, base, maxh, bw, gap = 450, 196, 120, 42, 18
-    b.append(f'<line x1="{x0 - 6}" y1="{base}" x2="{x0 + len(keys) * (bw + gap) - gap + 6}" y2="{base}" stroke="{LINE}" stroke-width="1.5"/>')
-    for i, (k, v) in enumerate(zip(keys, vals)):
-        h = max(3, v / top * maxh)
+    b = [f'<text x="36" y="46" class="mono" font-size="13" fill="{T["muted"]}">// activity</text>',
+         f'<text x="{W - 36}" y="46" text-anchor="end" class="mono" font-size="12" fill="{T["muted"]}">last 12 months</text>']
+    items = [("contributions", d["total_contributions"], "cyan"), ("commits", d["total_commits"], "amber"),
+             ("best streak, days", longest, "coral"), ("current streak, days", current, "green")]
+    colw = (W - 72) / 4
+    for i, (label, val, key) in enumerate(items):
+        x = 36 + i * colw
+        delay = 0.2 + i * 0.12
+        if i:
+            b.append(f'<line x1="{x - 18:.1f}" y1="74" x2="{x - 18:.1f}" y2="140" stroke="{T["line"]}" stroke-width="1.5"/>')
+        b.append(count_up(x, 116, val, delay + 0.15,
+                          f'class="serif" font-size="46" fill="{T["text"]}"'))
+        b.append(f'<g {anim("fade", 0.6, delay)}>'
+                 f'<rect x="{x}" y="129" width="7" height="7" rx="1.5" fill="{T[key]}"/>'
+                 f'<text x="{x + 14}" y="136" class="mono" font-size="12" fill="{T["muted"]}">{label}</text></g>')
+    # weekly bars across the bottom
+    weeks = d["weeks"][-16:]
+    sums = [sum(c for _, c in w) for w in weeks]
+    top = max(sums) or 1
+    best = sums.index(max(sums))
+    x0, x1, base, maxh, gap = 36, W - 36, 212, 44, 8
+    bw = (x1 - x0 - gap * (len(sums) - 1)) / len(sums)
+    b.append(f'<line x1="{x0}" y1="{base + 0.75}" x2="{x1}" y2="{base + 0.75}" stroke="{T["line"]}" stroke-width="1.5"/>')
+    for i, s in enumerate(sums):
+        h = max(2.0, s / top * maxh)
         x = x0 + i * (bw + gap)
-        col = CYAN if i == best else "#2f3a46"
-        delay = 0.5 + i * 0.1
-        b.append(f'<rect x="{x}" y="{base - h:.1f}" width="{bw}" height="{h:.1f}" rx="5" fill="{col}" '
-                 f'{anim("grow", 0.8, delay, "bottom")}/>')
-        b.append(f'<text x="{x + bw / 2}" y="{base - h - 8:.1f}" text-anchor="middle" class="mono" font-size="12" '
-                 f'fill="{PAPER if i == best else MUTED}" {anim("fade", 0.4, delay + 0.6)}>{v}</text>')
-        mon = dt.date.fromisoformat(k + "-01").strftime("%b").lower()
-        b.append(f'<text x="{x + bw / 2}" y="{base + 20}" text-anchor="middle" class="mono" font-size="12" '
-                 f'fill="{MUTED}">{mon}</text>')
-    return svg(W, H, "".join(b), label=f"{d['total_contributions']} contributions in the last year, "
-                                       f"longest streak {longest} days")
+        col = T["cyan"] if i == best else T["bar"]
+        b.append(f'<rect x="{x:.1f}" y="{base - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="2" fill="{col}" '
+                 f'{anim("grow", 0.7, 0.5 + i * 0.03, "bottom")}/>')
+    b.append(f'<text x="{x0}" y="{base + 22}" class="mono" font-size="11" fill="{T["muted"]}">'
+             f'week of {mon(weeks[0][0][0])} {int(weeks[0][0][0][8:])}</text>')
+    b.append(f'<text x="{x1}" y="{base + 22}" text-anchor="end" class="mono" font-size="11" fill="{T["muted"]}">'
+             f'best week: {max(sums)} contributions</text>')
+    return svg(W, H, "".join(b), label=f"{d['total_contributions']} contributions and {d['total_commits']} commits "
+                                       f"in the last year; best streak {longest} days")
 
 
 def graph(d: dict) -> str:
     W, H = 840, 196
-    levels = ["#181c23", "#173843", "#1b5f6b", "#2a95a3", CYAN]
+    levels = T["levels"]
     counts = sorted(c for w in d["weeks"] for _, c in w if c)
     q = [counts[int(len(counts) * f)] if counts else 1 for f in (0.25, 0.5, 0.75)]
     cell, gap = 11, 3
     weeks = d["weeks"][-53:]
     x0 = (W - (len(weeks) * (cell + gap) - gap)) / 2
     y0 = 62
-    b = [f'<text x="{x0}" y="36" class="mono" font-size="13" fill="{MUTED}">// contribution graph</text>']
+    b = [f'<text x="{x0}" y="36" class="mono" font-size="13" fill="{T["muted"]}">// contribution graph</text>']
     last_month = None
     for wi, week in enumerate(weeks):
         m = week[0][0][:7]
         if m != last_month and wi < len(weeks) - 2:
             if last_month is not None:
-                mon = dt.date.fromisoformat(m + "-01").strftime("%b").lower()
-                b.append(f'<text x="{x0 + wi * (cell + gap)}" y="{y0 - 8}" class="mono" font-size="11" fill="{MUTED}">{mon}</text>')
+                b.append(f'<text x="{x0 + wi * (cell + gap)}" y="{y0 - 8}" class="mono" font-size="11" '
+                         f'fill="{T["muted"]}">{mon(m + "-01")}</text>')
             last_month = m
-        for di, (date, c) in enumerate(week):
-            dow = dt.date.fromisoformat(date).weekday()  # 0=Mon
-            row = (dow + 1) % 7  # GitHub rows start on Sunday
+        for date, c in week:
+            row = (dt.date.fromisoformat(date).weekday() + 1) % 7  # rows start on Sunday
             lvl = 0 if c == 0 else 1 + sum(c > t for t in q)
             x, y = x0 + wi * (cell + gap), y0 + row * (cell + gap)
             style = "" if c == 0 else f' {anim("pop", 0.35, 0.2 + wi * 0.018 + row * 0.02)}'
             b.append(f'<rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{levels[lvl]}"{style}/>')
+    yl = y0 + 7 * (cell + gap) + 22
     lx = W - x0 - 5 * (cell + gap) - 40
-    b.append(f'<text x="{lx - 36}" y="{y0 + 7 * (cell + gap) + 22}" class="mono" font-size="11" fill="{MUTED}">less</text>')
+    b.append(f'<text x="{lx - 36}" y="{yl}" class="mono" font-size="11" fill="{T["muted"]}">less</text>')
     for i, col in enumerate(levels):
-        b.append(f'<rect x="{lx + i * (cell + gap)}" y="{y0 + 7 * (cell + gap) + 12}" width="{cell}" height="{cell}" rx="2.5" fill="{col}"/>')
-    b.append(f'<text x="{lx + 5 * (cell + gap) + 6}" y="{y0 + 7 * (cell + gap) + 22}" class="mono" font-size="11" fill="{MUTED}">more</text>')
-    b.append(f'<text x="{x0}" y="{y0 + 7 * (cell + gap) + 22}" class="mono" font-size="11" fill="{MUTED}">'
+        b.append(f'<rect x="{lx + i * (cell + gap)}" y="{yl - 10}" width="{cell}" height="{cell}" rx="2.5" fill="{col}"/>')
+    b.append(f'<text x="{lx + 5 * (cell + gap) + 6}" y="{yl}" class="mono" font-size="11" fill="{T["muted"]}">more</text>')
+    b.append(f'<text x="{x0}" y="{yl}" class="mono" font-size="11" fill="{T["muted"]}">'
              f'updated {d["fetched_at"][:10]}</text>')
     return svg(W, H, "".join(b), label=f"Contribution graph: {d['total_contributions']} contributions")
 
@@ -363,39 +458,40 @@ def graph(d: dict) -> str:
 MOTIFS = ["[1m][2p][3s][EW][RD][GD][9s]", ".:-=+*#%@%#*+=-:.", "$ /\\ \\/ $ /\\ /\\ \\/ ", "0x5f 0x3a 0x9c 0xe1 "]
 
 
-def repo_card(name: str, accent: str, info: dict, idx: int) -> str:
+def repo_card(name: str, accent_key: str, info: dict, idx: int) -> str:
     W, H = 410, 176
-    delay = 0.1
+    accent = T[accent_key]
     desc = info["description"] or "No description yet."
     lines = textwrap.wrap(desc, 44)
     if len(lines) > 3:
         lines = lines[:3]
         lines[-1] = lines[-1][:41].rstrip() + "…"
-    b = [f'<g {anim("swing", 0.8, delay, "left bottom")}>']
-    b.append(f'<rect x="1" y="1" width="6" height="{H - 2}" rx="3" fill="{accent}"/>')
-    b.append(f'<text x="26" y="42" class="mono" font-weight="700" font-size="17" fill="{PAPER}">{escape(name)}</text>')
+    b = [f'<clipPath id="c{idx}"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>'
+         f'<rect x="1" y="1" width="5" height="{H - 2}" fill="{accent}" clip-path="url(#c{idx})"/>',
+         f'<g {anim("swing", 0.7, 0.1)}>']
+    b.append(f'<text x="26" y="42" class="mono" font-weight="700" font-size="17" fill="{T["text"]}">{escape(name)}</text>')
     b.append(f'<text x="{W - 24}" y="42" text-anchor="end" class="mono" font-size="15" fill="{accent}">↗</text>')
     for i, ln in enumerate(lines):
-        b.append(f'<text x="26" y="{72 + i * 21}" class="serif" font-size="17.5" fill="#c9c5bc" '
-                 f'{anim("fade", 0.5, delay + 0.35 + i * 0.08)}>{escape(ln)}</text>')
+        b.append(f'<text x="26" y="{72 + i * 21}" class="serif" font-size="17.5" fill="{T["body"]}" '
+                 f'{anim("fade", 0.5, 0.45 + i * 0.08)}>{escape(ln)}</text>')
     lang = LANG_OVERRIDE.get(name, info["language"])
+    meta = lang + (f"   {info['stars']} stars" if info.get("stars") else "")
     if lang:
-        b.append(f'<circle cx="31" cy="{H - 26}" r="5" fill="{LANG_COLORS.get(lang, MUTED)}"/>'
-                 f'<text x="43" y="{H - 22}" class="mono" font-size="12" fill="{MUTED}">{escape(lang)}</text>')
-    if info.get("stars"):
-        b.append(f'<text x="{60 + len(lang) * 7.5}" y="{H - 22}" class="mono" font-size="12" fill="{MUTED}">★ {info["stars"]}</text>')
+        b.append(f'<circle cx="31" cy="{H - 26}" r="5" fill="{LANG_COLORS.get(lang, T["muted"])}"/>'
+                 f'<text x="43" y="{H - 22}" class="mono" font-size="12" fill="{T["muted"]}" '
+                 f'xml:space="preserve">{escape(meta)}</text>')
     b.append("</g>")
-    # drifting ascii motif along the bottom-right
     motif = escape((MOTIFS[idx % len(MOTIFS)] + " ") * 6)
     b.append(f'<clipPath id="m{idx}"><rect x="200" y="{H - 40}" width="{W - 220}" height="24"/></clipPath>'
              f'<g clip-path="url(#m{idx})"><text x="200" y="{H - 22}" class="mono" font-size="11" fill="{accent}" '
-             f'opacity=".45" xml:space="preserve" style="white-space:pre;animation:drift 18s linear infinite">'
+             f'opacity=".45" style="white-space:pre;animation:drift 18s linear infinite">'
              f'{motif}{motif}</text></g>')
     return svg(W, H, "".join(b), label=f"{name}: {desc}")
 
 
 # ---------------------------------------------------------------- main
 def main() -> None:
+    global T
     if os.environ.get("OFFLINE") == "1":
         d = json.loads(DATA.read_text())
     else:
@@ -409,11 +505,14 @@ def main() -> None:
             print(f"fetch failed ({e}); rendering cached data")
             d = json.loads(DATA.read_text())
     CARDS.mkdir(exist_ok=True)
-    (CARDS / "hero.svg").write_text(hero(d))
-    (CARDS / "stats.svg").write_text(stats(d))
-    (CARDS / "graph.svg").write_text(graph(d))
-    for i, (name, accent) in enumerate(FEATURED):
-        (CARDS / f"repo-{name.lower()}.svg").write_text(repo_card(name, accent, d["repos"][name], i))
+    for theme, suffix in (("dark", ""), ("light", "-light")):
+        T = THEMES[theme]
+        frames = ink_frames(INK_W, INK_H, 1 if STATIC else INK_N, T["ink"])
+        (CARDS / f"hero{suffix}.svg").write_text(hero(d, frames))
+        (CARDS / f"stats{suffix}.svg").write_text(stats(d))
+        (CARDS / f"graph{suffix}.svg").write_text(graph(d))
+        for i, (name, accent) in enumerate(FEATURED):
+            (CARDS / f"repo-{name.lower()}{suffix}.svg").write_text(repo_card(name, accent, d["repos"][name], i))
     for f in sorted(CARDS.glob("*.svg")):
         print(f"{f.relative_to(ROOT)}  {f.stat().st_size // 1024} KB")
 

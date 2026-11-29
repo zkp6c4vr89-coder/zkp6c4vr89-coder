@@ -23,8 +23,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install numpy pillow
       - name: Render README cards (hero, graph, stats, repos)
         env:
+          # Optional: add a PROFILE_TOKEN secret (fine-grained PAT, read-only) so private contributions count.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/render_readme_cards.py
       - name: Commit changed cards
