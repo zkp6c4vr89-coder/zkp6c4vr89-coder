@@ -44,6 +44,10 @@ FEATURED = [
     ("Moola", "green"),
     ("tiktok-xhs-signing-analysis", "violet"),
 ]
+CHANGELOG_SIZE = 15          # commits listed in the README changelog
+CHANGELOG_TZ = dt.timezone(dt.timedelta(hours=8))  # dates shown in Malaysia time
+README = Path(__file__).resolve().parent.parent / "README.md"
+
 # GitHub's linguist counts exported web builds; show the language the project is written in.
 LANG_OVERRIDE = {"mahjong-roguelike": "GDScript"}
 
@@ -111,6 +115,39 @@ query($login: String!) {
 }"""
 
 
+COMMITS_QUERY = """
+query($login: String!, $id: ID!) {
+  user(login: $login) {
+    repositories(first: 20, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false,
+                 orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes {
+        name url
+        defaultBranchRef { target { ... on Commit {
+          history(first: 15, author: {id: $id}) { nodes { abbreviatedOid messageHeadline committedDate url } }
+        } } }
+      }
+    }
+  }
+}"""
+
+
+def fetch_commits(token: str) -> list[dict]:
+    """Recent commits I authored on the default branch of my public, non-fork repos."""
+    uid = gql("query($login: String!) { user(login: $login) { id } }", {"login": LOGIN}, token)["user"]["id"]
+    repos = gql(COMMITS_QUERY, {"login": LOGIN, "id": uid}, token)["user"]["repositories"]["nodes"]
+    out = []
+    for r in repos:
+        if r["name"].lower() == LOGIN.lower() or not r["defaultBranchRef"]:
+            continue  # skip this profile repo: its history is mostly card refreshes
+        for c in r["defaultBranchRef"]["target"]["history"]["nodes"]:
+            if c["messageHeadline"].startswith("Merge "):
+                continue  # merge commits add nothing to a changelog
+            out.append({"repo": r["name"], "repo_url": r["url"], "sha": c["abbreviatedOid"],
+                        "message": c["messageHeadline"], "date": c["committedDate"], "url": c["url"]})
+    out.sort(key=lambda c: c["date"], reverse=True)
+    return out[:CHANGELOG_SIZE]
+
+
 def fetch() -> dict:
     # PROFILE_TOKEN (a fine-grained PAT of the profile owner) lets private contributions count;
     # the Action's own GITHUB_TOKEN only sees public ones.
@@ -129,13 +166,14 @@ def fetch() -> dict:
                 "language": (n.get("primaryLanguage") or {}).get("name") or ""}
 
     return {
-        "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "fetched_at": dt.datetime.now(CHANGELOG_TZ).date().isoformat(),  # date only: no-op runs commit nothing
         "created_at": u["createdAt"],
         "public_repos": u["repositories"]["totalCount"],
         "total_contributions": cal["totalContributions"],
         "total_commits": u["contributionsCollection"]["totalCommitContributions"],
         "weeks": [[[d["date"], d["contributionCount"]] for d in w["contributionDays"]] for w in cal["weeks"]],
         "repos": {name: repo(name) for name, _ in FEATURED},
+        "commits": fetch_commits(token),
     }
 
 
@@ -489,6 +527,38 @@ def repo_card(name: str, accent_key: str, info: dict, idx: int) -> str:
     return svg(W, H, "".join(b), label=f"{name}: {desc}")
 
 
+# ---------------------------------------------------------------- readme changelog
+START, END = "<!-- changelog:start -->", "<!-- changelog:end -->"
+
+
+def md_escape(text: str) -> str:
+    for ch in "\\`*_[]|#":
+        text = text.replace(ch, "\\" + ch)
+    return text.replace("<", "&lt;").replace(">", "&gt;")
+
+
+def changelog_md(commits: list[dict]) -> str:
+    lines, last_day = [], None
+    for c in commits:
+        when = dt.datetime.fromisoformat(c["date"].replace("Z", "+00:00")).astimezone(CHANGELOG_TZ)
+        day = f"{when:%b} {when.day}, {when.year}"
+        if day != last_day:
+            lines += (["", f"**{day}**", ""] if lines else [f"**{day}**", ""])
+            last_day = day
+        lines.append(f"- [`{c['sha']}`]({c['url']}) [{c['repo']}]({c['repo_url']}) · {md_escape(c['message'])}")
+    return "\n".join(lines) if lines else "_No public commits yet._"
+
+
+def update_readme(commits: list[dict]) -> None:
+    text = README.read_text()
+    if START not in text or END not in text:
+        print("README has no changelog markers; skipping")
+        return
+    head, rest = text.split(START, 1)
+    _, tail = rest.split(END, 1)
+    README.write_text(f"{head}{START}\n{changelog_md(commits)}\n{END}{tail}")
+
+
 # ---------------------------------------------------------------- main
 def main() -> None:
     global T
@@ -513,6 +583,7 @@ def main() -> None:
         (CARDS / f"graph{suffix}.svg").write_text(graph(d))
         for i, (name, accent) in enumerate(FEATURED):
             (CARDS / f"repo-{name.lower()}{suffix}.svg").write_text(repo_card(name, accent, d["repos"][name], i))
+    update_readme(d.get("commits", []))
     for f in sorted(CARDS.glob("*.svg")):
         print(f"{f.relative_to(ROOT)}  {f.stat().st_size // 1024} KB")
 

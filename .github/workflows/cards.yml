@@ -2,7 +2,7 @@ name: Refresh README cards
 
 on:
   schedule:
-    - cron: "17 0 * * *"   # daily, 00:17 UTC
+    - cron: "17 */2 * * *"   # every 2 hours
   workflow_dispatch:
   push:
     branches: [main]
@@ -34,5 +34,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cards data
-          git diff --cached --quiet || (git commit -m "Refresh README cards" && git push)
+          git add cards data README.md
+          git diff --cached --quiet || (git commit -m "Refresh README cards and changelog" && git push)

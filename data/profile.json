@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T13:55:19+00:00",
+ "fetched_at": "2026-11-29",
  "created_at": "2026-07-18T07:32:41Z",
  "public_repos": 10,
  "total_contributions": 430,
@@ -1478,11 +1478,11 @@
   [
    [
     "2026-11-08",
-    15
+    13
    ],
    [
     "2026-11-09",
-    11
+    13
    ],
    [
     "2026-11-10",
@@ -1532,13 +1532,13 @@
    ],
    [
     "2026-11-21",
-    15
+    14
    ]
   ],
   [
    [
     "2026-11-22",
-    10
+    11
    ],
    [
     "2026-11-23",
@@ -1597,5 +1597,127 @@
    "stars": 0,
    "language": "TeX"
   }
- }
+ },
+ "commits": [
+  {
+   "repo": "mahjong-roguelike",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/mahjong-roguelike",
+   "sha": "170fe6a",
+   "message": "Add README with screenshots, and MIT licence",
+   "date": "2026-11-29T13:34:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/mahjong-roguelike/commit/170fe6aebb670fde70d56f0aeaf4b11817c63e79"
+  },
+  {
+   "repo": "mahjong-roguelike",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/mahjong-roguelike",
+   "sha": "7bcd6a5",
+   "message": "Mahjong roguelike: Xsolla Game Jam build",
+   "date": "2026-11-29T13:26:06Z",
+   "url": "https://github.com/zkp6c4vr89-coder/mahjong-roguelike/commit/7bcd6a5c7750bd8dcc847c2f9c03247326e2cdb8"
+  },
+  {
+   "repo": "zkp6c4vr89-coder.github.io",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io",
+   "sha": "5de624e",
+   "message": "Christmas: snow over the garden in December, Christmas scenes card, d\u2026",
+   "date": "2026-11-25T03:01:57Z",
+   "url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/5de624ea86e6b4bdeb5f854cf9a1545ee5cf98dc"
+  },
+  {
+   "repo": "ascii-studio-desktop",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
+   "sha": "363f5c6",
+   "message": "v1.3.0: Christmas update, Check for Updates in the app menu",
+   "date": "2026-11-25T02:48:21Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/363f5c63a74687f852b0ea71ec1852799b2215a4"
+  },
+  {
+   "repo": "ascii-studio-extension",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension",
+   "sha": "3cd7e8b",
+   "message": "v1.6.0: the Christmas update",
+   "date": "2026-11-25T02:48:18Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/3cd7e8bd6078bcf0a4ae0af6692997302f6827af"
+  },
+  {
+   "repo": "ascii-studio-web",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web",
+   "sha": "f01ee4e",
+   "message": "Christmas scenes, countdown, festive extras and the six-stone snap",
+   "date": "2026-11-25T02:48:15Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web/commit/f01ee4e3b38af8c7f6878e421d6c21a8685fef0b"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "0d73964",
+   "message": "Add linear scan baseline and tests",
+   "date": "2026-11-23T12:36:10Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/0d73964f36baddee033e7dbfdf1d059e04fba6ef"
+  },
+  {
+   "repo": "ascii-studio-desktop",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
+   "sha": "01ebfd0",
+   "message": "Add Ko-fi Sponsor button (FUNDING.yml)",
+   "date": "2026-11-21T05:46:10Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/01ebfd0160d04cc2260c75a8a0bd6732788a2425"
+  },
+  {
+   "repo": "ascii-studio-extension",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension",
+   "sha": "8d08f57",
+   "message": "Add Ko-fi Sponsor button (FUNDING.yml)",
+   "date": "2026-11-21T05:46:08Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/8d08f5726c82556b1c03e83f4098497d078e8bc1"
+  },
+  {
+   "repo": "ascii-studio-web",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web",
+   "sha": "530373a",
+   "message": "Add Ko-fi Sponsor button (FUNDING.yml)",
+   "date": "2026-11-21T05:46:06Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web/commit/530373a4628e72315ba31f93e4f51ff6e45a2437"
+  },
+  {
+   "repo": "zkp6c4vr89-coder.github.io",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io",
+   "sha": "98da927",
+   "message": "Ko-fi: 'buy me a coffee?' card with an ASCII cup, footer link, Sponso\u2026",
+   "date": "2026-11-21T05:46:04Z",
+   "url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/98da92715bf75b96ee3324230da69873feee5cc7"
+  },
+  {
+   "repo": "ascii-studio-desktop",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
+   "sha": "e94a52b",
+   "message": "Docs: use annotated tags (git tag -a) so --follow-tags pushes them",
+   "date": "2026-11-21T05:08:57Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/e94a52b017d40a105e8f9c19972f6219db1e14fe"
+  },
+  {
+   "repo": "ascii-studio-extension",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension",
+   "sha": "f928e9f",
+   "message": "Docs: use annotated tags (git tag -a) so --follow-tags pushes them",
+   "date": "2026-11-21T05:08:55Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/f928e9f227df2b0404d842bde6087d79f504005a"
+  },
+  {
+   "repo": "ascii-studio-desktop",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
+   "sha": "2a2ab85",
+   "message": "Test prerelease v1.2.1-test.1 (auto-update check)",
+   "date": "2026-11-21T05:08:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/2a2ab85cf9fa1347528388cb0ba6a37cb2c192f1"
+  },
+  {
+   "repo": "zkp6c4vr89-coder.github.io",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io",
+   "sha": "e40ba46",
+   "message": "Desktop app downloads -> v1.2.0 (signed auto-updates)",
+   "date": "2026-11-21T05:04:20Z",
+   "url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/e40ba4628799155067393852dc14573e57868ed9"
+  }
+ ]
 }
