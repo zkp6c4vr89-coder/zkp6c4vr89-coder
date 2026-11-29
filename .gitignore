@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+/preview/
+# full font files stay local; only the committed subsets are embedded
+fonts/*.woff
