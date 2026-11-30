@@ -22,6 +22,17 @@
 What I've been committing lately, across my public repos. Updated every 2 hours.
 
 <!-- changelog:start -->
+**Nov 30, 2026**
+
+- [`eab7d06`](https://github.com/zkp6c4vr89-coder/Moola/commit/eab7d06426fe0b79f8a48226986022b9d6cdcb0a) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · pairs: pre-registered backtest FAILS (PF 0.63, Sharpe -0.77); stop at…
+- [`aaefc92`](https://github.com/zkp6c4vr89-coder/Moola/commit/aaefc92727f98460feffe4a0425b4b0cd8e01293) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · pairs phase 1: universe/data, formation (distance shortlist + Engle-G…
+- [`8e61d1a`](https://github.com/zkp6c4vr89-coder/Moola/commit/8e61d1a602f585021423a1b4b8e82b8cc5968bf1) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · pairs plan amendment 1 (pre-results): exclude near-duplicate and flat…
+- [`b7eb925`](https://github.com/zkp6c4vr89-coder/Moola/commit/b7eb92502c2ebb3e303085bcc522ab098751ffd0) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Pre-register pairs trading plan and pass bar (before any pair-finding…
+- [`c3a7af0`](https://github.com/zkp6c4vr89-coder/Moola/commit/c3a7af04637d286df0a9445c9db923c2db162610) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · review 2026-11: adopt v2 rank buffer by human override (turnover 36x …
+- [`b8df704`](https://github.com/zkp6c4vr89-coder/Moola/commit/b8df704b253a4dbd80698804f3c7b7a0cf2a2ef1) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · review 2026-11 addendum: rank buffer improves all metrics but misses …
+- [`d82a3dd`](https://github.com/zkp6c4vr89-coder/Moola/commit/d82a3dda1691d1c17e8b32f9e2ec1fc14caf3c65) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · review 2026-11: no change (momentum-band and rebalance-band candidate…
+- [`92d567a`](https://github.com/zkp6c4vr89-coder/Moola/commit/92d567a7daf12983545edb091abd48e67d30baae) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Fix scheduler weekdays and lost afternoon daybot logs
+
 **Nov 29, 2026**
 
 - [`170fe6a`](https://github.com/zkp6c4vr89-coder/mahjong-roguelike/commit/170fe6aebb670fde70d56f0aeaf4b11817c63e79) [mahjong-roguelike](https://github.com/zkp6c4vr89-coder/mahjong-roguelike) · Add README with screenshots, and MIT licence
@@ -37,17 +48,6 @@ What I've been committing lately, across my public repos. Updated every 2 hours.
 **Nov 23, 2026**
 
 - [`0d73964`](https://github.com/zkp6c4vr89-coder/docsearch/commit/0d73964f36baddee033e7dbfdf1d059e04fba6ef) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Add linear scan baseline and tests
-
-**Nov 21, 2026**
-
-- [`01ebfd0`](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/01ebfd0160d04cc2260c75a8a0bd6732788a2425) [ascii-studio-desktop](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop) · Add Ko-fi Sponsor button (FUNDING.yml)
-- [`8d08f57`](https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/8d08f5726c82556b1c03e83f4098497d078e8bc1) [ascii-studio-extension](https://github.com/zkp6c4vr89-coder/ascii-studio-extension) · Add Ko-fi Sponsor button (FUNDING.yml)
-- [`530373a`](https://github.com/zkp6c4vr89-coder/ascii-studio-web/commit/530373a4628e72315ba31f93e4f51ff6e45a2437) [ascii-studio-web](https://github.com/zkp6c4vr89-coder/ascii-studio-web) · Add Ko-fi Sponsor button (FUNDING.yml)
-- [`98da927`](https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/98da92715bf75b96ee3324230da69873feee5cc7) [zkp6c4vr89-coder.github.io](https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io) · Ko-fi: 'buy me a coffee?' card with an ASCII cup, footer link, Sponso…
-- [`e94a52b`](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/e94a52b017d40a105e8f9c19972f6219db1e14fe) [ascii-studio-desktop](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop) · Docs: use annotated tags (git tag -a) so --follow-tags pushes them
-- [`f928e9f`](https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/f928e9f227df2b0404d842bde6087d79f504005a) [ascii-studio-extension](https://github.com/zkp6c4vr89-coder/ascii-studio-extension) · Docs: use annotated tags (git tag -a) so --follow-tags pushes them
-- [`2a2ab85`](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/2a2ab85cf9fa1347528388cb0ba6a37cb2c192f1) [ascii-studio-desktop](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop) · Test prerelease v1.2.1-test.1 (auto-update check)
-- [`e40ba46`](https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/e40ba4628799155067393852dc14573e57868ed9) [zkp6c4vr89-coder.github.io](https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io) · Desktop app downloads -&gt; v1.2.0 (signed auto-updates)
 <!-- changelog:end -->
 
 <sub>The cards are animated SVGs, redrawn by a GitHub Action every 2 hours (<code>scripts/render_readme_cards.py</code>). The swirl behind the header is the ink shader from my Mahjong roguelike, ported to Python.</sub>

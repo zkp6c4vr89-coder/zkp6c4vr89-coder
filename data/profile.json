@@ -2,8 +2,8 @@
  "fetched_at": "2026-11-30",
  "created_at": "2026-07-18T07:32:41Z",
  "public_repos": 10,
- "total_contributions": 436,
- "total_commits": 128,
+ "total_contributions": 455,
+ "total_commits": 136,
  "weeks": [
   [
    [
@@ -1572,7 +1572,7 @@
    ],
    [
     "2026-11-30",
-    1
+    20
    ]
   ]
  ],
@@ -1603,6 +1603,70 @@
   }
  },
  "commits": [
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "eab7d06",
+   "message": "pairs: pre-registered backtest FAILS (PF 0.63, Sharpe -0.77); stop at\u2026",
+   "date": "2026-11-30T06:17:58Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/eab7d06426fe0b79f8a48226986022b9d6cdcb0a"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "aaefc92",
+   "message": "pairs phase 1: universe/data, formation (distance shortlist + Engle-G\u2026",
+   "date": "2026-11-30T06:07:02Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/aaefc92727f98460feffe4a0425b4b0cd8e01293"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "8e61d1a",
+   "message": "pairs plan amendment 1 (pre-results): exclude near-duplicate and flat\u2026",
+   "date": "2026-11-30T06:04:04Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/8e61d1a602f585021423a1b4b8e82b8cc5968bf1"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "b7eb925",
+   "message": "Pre-register pairs trading plan and pass bar (before any pair-finding\u2026",
+   "date": "2026-11-30T06:02:59Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/b7eb92502c2ebb3e303085bcc522ab098751ffd0"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "c3a7af0",
+   "message": "review 2026-11: adopt v2 rank buffer by human override (turnover 36x \u2026",
+   "date": "2026-11-30T05:36:28Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/c3a7af04637d286df0a9445c9db923c2db162610"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "b8df704",
+   "message": "review 2026-11 addendum: rank buffer improves all metrics but misses \u2026",
+   "date": "2026-11-30T05:29:07Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/b8df704b253a4dbd80698804f3c7b7a0cf2a2ef1"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "d82a3dd",
+   "message": "review 2026-11: no change (momentum-band and rebalance-band candidate\u2026",
+   "date": "2026-11-30T05:25:17Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/d82a3dda1691d1c17e8b32f9e2ec1fc14caf3c65"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "92d567a",
+   "message": "Fix scheduler weekdays and lost afternoon daybot logs",
+   "date": "2026-11-30T05:14:09Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/92d567a7daf12983545edb091abd48e67d30baae"
+  },
   {
    "repo": "mahjong-roguelike",
    "repo_url": "https://github.com/zkp6c4vr89-coder/mahjong-roguelike",
@@ -1658,70 +1722,6 @@
    "message": "Add linear scan baseline and tests",
    "date": "2026-11-23T12:36:10Z",
    "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/0d73964f36baddee033e7dbfdf1d059e04fba6ef"
-  },
-  {
-   "repo": "ascii-studio-desktop",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
-   "sha": "01ebfd0",
-   "message": "Add Ko-fi Sponsor button (FUNDING.yml)",
-   "date": "2026-11-21T05:46:10Z",
-   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/01ebfd0160d04cc2260c75a8a0bd6732788a2425"
-  },
-  {
-   "repo": "ascii-studio-extension",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension",
-   "sha": "8d08f57",
-   "message": "Add Ko-fi Sponsor button (FUNDING.yml)",
-   "date": "2026-11-21T05:46:08Z",
-   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/8d08f5726c82556b1c03e83f4098497d078e8bc1"
-  },
-  {
-   "repo": "ascii-studio-web",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web",
-   "sha": "530373a",
-   "message": "Add Ko-fi Sponsor button (FUNDING.yml)",
-   "date": "2026-11-21T05:46:06Z",
-   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web/commit/530373a4628e72315ba31f93e4f51ff6e45a2437"
-  },
-  {
-   "repo": "zkp6c4vr89-coder.github.io",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io",
-   "sha": "98da927",
-   "message": "Ko-fi: 'buy me a coffee?' card with an ASCII cup, footer link, Sponso\u2026",
-   "date": "2026-11-21T05:46:04Z",
-   "url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/98da92715bf75b96ee3324230da69873feee5cc7"
-  },
-  {
-   "repo": "ascii-studio-desktop",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
-   "sha": "e94a52b",
-   "message": "Docs: use annotated tags (git tag -a) so --follow-tags pushes them",
-   "date": "2026-11-21T05:08:57Z",
-   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/e94a52b017d40a105e8f9c19972f6219db1e14fe"
-  },
-  {
-   "repo": "ascii-studio-extension",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension",
-   "sha": "f928e9f",
-   "message": "Docs: use annotated tags (git tag -a) so --follow-tags pushes them",
-   "date": "2026-11-21T05:08:55Z",
-   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-extension/commit/f928e9f227df2b0404d842bde6087d79f504005a"
-  },
-  {
-   "repo": "ascii-studio-desktop",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop",
-   "sha": "2a2ab85",
-   "message": "Test prerelease v1.2.1-test.1 (auto-update check)",
-   "date": "2026-11-21T05:08:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-desktop/commit/2a2ab85cf9fa1347528388cb0ba6a37cb2c192f1"
-  },
-  {
-   "repo": "zkp6c4vr89-coder.github.io",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io",
-   "sha": "e40ba46",
-   "message": "Desktop app downloads -> v1.2.0 (signed auto-updates)",
-   "date": "2026-11-21T05:04:20Z",
-   "url": "https://github.com/zkp6c4vr89-coder/zkp6c4vr89-coder.github.io/commit/e40ba4628799155067393852dc14573e57868ed9"
   }
  ]
 }
