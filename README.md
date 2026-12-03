@@ -22,6 +22,10 @@
 What I've been committing lately, across my public repos. Updated every 2 hours.
 
 <!-- changelog:start -->
+**Dec 3, 2026**
+
+- [`eaf2bd5`](https://github.com/zkp6c4vr89-coder/Moola/commit/eaf2bd5ae9bc90b10d320b62c3fe815331006c52) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · daybot: spread limit 10 -&gt; 25 bps (free IEX quotes read wider than th…
+
 **Nov 30, 2026**
 
 - [`47372c7`](https://github.com/zkp6c4vr89-coder/docsearch/commit/47372c77ddfea3cef9082c472796a8edf4109020) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Bench: fail on an empty collection; explain query numbering
@@ -38,7 +42,6 @@ What I've been committing lately, across my public repos. Updated every 2 hours.
 - [`c3a7af0`](https://github.com/zkp6c4vr89-coder/Moola/commit/c3a7af04637d286df0a9445c9db923c2db162610) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · review 2026-11: adopt v2 rank buffer by human override (turnover 36x …
 - [`b8df704`](https://github.com/zkp6c4vr89-coder/Moola/commit/b8df704b253a4dbd80698804f3c7b7a0cf2a2ef1) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · review 2026-11 addendum: rank buffer improves all metrics but misses …
 - [`d82a3dd`](https://github.com/zkp6c4vr89-coder/Moola/commit/d82a3dda1691d1c17e8b32f9e2ec1fc14caf3c65) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · review 2026-11: no change (momentum-band and rebalance-band candidate…
-- [`92d567a`](https://github.com/zkp6c4vr89-coder/Moola/commit/92d567a7daf12983545edb091abd48e67d30baae) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Fix scheduler weekdays and lost afternoon daybot logs
 <!-- changelog:end -->
 
 <sub>The cards are animated SVGs, redrawn by a GitHub Action every 2 hours (<code>scripts/render_readme_cards.py</code>). The swirl behind the header is the ink shader from my Mahjong roguelike, ported to Python.</sub>
