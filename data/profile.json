@@ -1,9 +1,9 @@
 {
  "fetched_at": "2026-12-07",
  "created_at": "2026-07-18T07:32:41Z",
- "public_repos": 10,
- "total_contributions": 480,
- "total_commits": 146,
+ "public_repos": 11,
+ "total_contributions": 500,
+ "total_commits": 162,
  "weeks": [
   [
    [
@@ -1562,7 +1562,7 @@
    ],
    [
     "2026-12-05",
-    6
+    7
    ]
   ],
   [
@@ -1572,7 +1572,7 @@
    ],
    [
     "2026-12-07",
-    2
+    21
    ]
   ]
  ],
@@ -1603,6 +1603,70 @@
   }
  },
  "commits": [
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "f757055",
+   "message": "feat: send due notifications every 30s with pg_cron",
+   "date": "2026-12-07T15:35:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/f75705520258e6dc149bc2561a438cfba794be2a"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "b31ceab",
+   "message": "feat: installable app manifest and icon",
+   "date": "2026-12-07T15:35:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/b31ceabdb84f8131e2915ba2e371e7331336bf6c"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "ad586c8",
+   "message": "feat: web push for finished timers and pings",
+   "date": "2026-12-07T15:35:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/ad586c8b83d13d4c757622a3ea858bcb6b8756da"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "6689987",
+   "message": "Initial commit from Create Next App",
+   "date": "2026-12-07T15:35:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/6689987b40c5d1b508774e29a3a30a05cb438fb5"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "8f628a2",
+   "message": "chore: project setup, env example and deploy config",
+   "date": "2026-12-07T15:35:24Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/8f628a22b4595d48ff76d4e8095536bb5f17c692"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "3d0bf14",
+   "message": "Remove Moola's GitHub backup cron (human-approved)",
+   "date": "2026-12-07T03:56:33Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/3d0bf14b37c73faee9e520e142efb42439ad6fed"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "3bafa50",
+   "message": "Ignore editor and Cloudflare local state (.vscode, .wrangler, .cloudf\u2026",
+   "date": "2026-12-07T03:56:22Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/3bafa5015045ec165d176b22f21c59166cedd254"
+  },
+  {
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "ea5e9ec",
+   "message": "Raise Moola min_trade_value $50 -> $1,000 (review 2026-11 proposal 2,\u2026",
+   "date": "2026-12-07T03:53:31Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/ea5e9ec2102180b181eae7db44d425893b651dc1"
+  },
   {
    "repo": "Moola",
    "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
@@ -1658,70 +1722,6 @@
    "message": "Add bounded edit distance and fuzzy term matching",
    "date": "2026-11-30T15:25:44Z",
    "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/55c344259a463910de02dc108cf00f1ef6631ac3"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "951d2b0",
-   "message": "Load a collection from a folder as well as a list file",
-   "date": "2026-11-30T15:25:44Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/951d2b0faadc7192de514fbf233e02f2d7600cef"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "eab7d06",
-   "message": "pairs: pre-registered backtest FAILS (PF 0.63, Sharpe -0.77); stop at\u2026",
-   "date": "2026-11-30T06:17:58Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/eab7d06426fe0b79f8a48226986022b9d6cdcb0a"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "aaefc92",
-   "message": "pairs phase 1: universe/data, formation (distance shortlist + Engle-G\u2026",
-   "date": "2026-11-30T06:07:02Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/aaefc92727f98460feffe4a0425b4b0cd8e01293"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "8e61d1a",
-   "message": "pairs plan amendment 1 (pre-results): exclude near-duplicate and flat\u2026",
-   "date": "2026-11-30T06:04:04Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/8e61d1a602f585021423a1b4b8e82b8cc5968bf1"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "b7eb925",
-   "message": "Pre-register pairs trading plan and pass bar (before any pair-finding\u2026",
-   "date": "2026-11-30T06:02:59Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/b7eb92502c2ebb3e303085bcc522ab098751ffd0"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "c3a7af0",
-   "message": "review 2026-11: adopt v2 rank buffer by human override (turnover 36x \u2026",
-   "date": "2026-11-30T05:36:28Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/c3a7af04637d286df0a9445c9db923c2db162610"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "b8df704",
-   "message": "review 2026-11 addendum: rank buffer improves all metrics but misses \u2026",
-   "date": "2026-11-30T05:29:07Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/b8df704b253a4dbd80698804f3c7b7a0cf2a2ef1"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "d82a3dd",
-   "message": "review 2026-11: no change (momentum-band and rebalance-band candidate\u2026",
-   "date": "2026-11-30T05:25:17Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/d82a3dda1691d1c17e8b32f9e2ec1fc14caf3c65"
   }
  ]
 }
