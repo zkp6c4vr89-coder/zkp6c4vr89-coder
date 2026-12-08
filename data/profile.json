@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-07",
+ "fetched_at": "2026-12-08",
  "created_at": "2026-07-18T07:32:41Z",
  "public_repos": 11,
- "total_contributions": 500,
- "total_commits": 162,
+ "total_contributions": 506,
+ "total_commits": 168,
  "weeks": [
   [
    [
@@ -1573,6 +1573,10 @@
    [
     "2026-12-07",
     21
+   ],
+   [
+    "2026-12-08",
+    6
    ]
   ]
  ],
@@ -1606,6 +1610,46 @@
   {
    "repo": "laundry-board",
    "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "c147e2e",
+   "message": "Point the notify cron and README at uniwashi.vercel.app",
+   "date": "2026-12-08T00:48:06Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/c147e2e4a4f7439ac465db827642e10e0b352f39"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "82c878a",
+   "message": "Rename the app to Uniwash",
+   "date": "2026-12-08T00:46:02Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/82c878af8e266d69e4371a6b6ad931b6f91c00d2"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "cd32c2c",
+   "message": "README: what UniFlow is, why, how it works, testing and future plans",
+   "date": "2026-12-08T00:44:58Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/cd32c2c36b84f9521c8a26a09e14872fc2b17f23"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "ef77c32",
+   "message": "Rename the app to UniFlow",
+   "date": "2026-12-08T00:44:58Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/ef77c32a2e4c337a6f12302c5e13c7149fce0fef"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "65dc1ed",
+   "message": "Update README.md",
+   "date": "2026-12-07T16:56:34Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/65dc1ed5f10f7501fac8a76898eb957535222672"
+  },
+  {
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
    "sha": "f757055",
    "message": "feat: send due notifications every 30s with pg_cron",
    "date": "2026-12-07T15:35:24Z",
@@ -1618,30 +1662,6 @@
    "message": "feat: installable app manifest and icon",
    "date": "2026-12-07T15:35:24Z",
    "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/b31ceabdb84f8131e2915ba2e371e7331336bf6c"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "ad586c8",
-   "message": "feat: web push for finished timers and pings",
-   "date": "2026-12-07T15:35:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/ad586c8b83d13d4c757622a3ea858bcb6b8756da"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "6689987",
-   "message": "Initial commit from Create Next App",
-   "date": "2026-12-07T15:35:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/6689987b40c5d1b508774e29a3a30a05cb438fb5"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "8f628a2",
-   "message": "chore: project setup, env example and deploy config",
-   "date": "2026-12-07T15:35:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/8f628a22b4595d48ff76d4e8095536bb5f17c692"
   },
   {
    "repo": "Moola",
@@ -1706,22 +1726,6 @@
    "message": "Keep the best matches, not the first; add prefix (wildcard) term search",
    "date": "2026-11-30T15:33:21Z",
    "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/4474bc50810ee34fb7fefca555c6df1ff487f841"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "48faf10",
-   "message": "Fuzzy: prefer more common words on ties; tidy common.h and menu",
-   "date": "2026-11-30T15:27:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/48faf1043017f9d60e50929b64e9f742ec285b21"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "55c3442",
-   "message": "Add bounded edit distance and fuzzy term matching",
-   "date": "2026-11-30T15:25:44Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/55c344259a463910de02dc108cf00f1ef6631ac3"
   }
  ]
 }
