@@ -22,32 +22,26 @@
 What I've been committing lately, across my public repos. Updated every 2 hours.
 
 <!-- changelog:start -->
+**Dec 9, 2026**
+
+- [`1d5555b`](https://github.com/zkp6c4vr89-coder/docsearch/commit/1d5555b8acbbc5f5f0392a5837fcbeda20f6d2cb) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Results: rerun benchmarks with best-variant-per-word scoring
+- [`3d7f1a1`](https://github.com/zkp6c4vr89-coder/docsearch/commit/3d7f1a13ee0f5953d5ac5cdcff6996dc7ba924c7) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Ranking: per typed word, count only the best-scoring variant
+- [`0c6fec9`](https://github.com/zkp6c4vr89-coder/docsearch/commit/0c6fec9ea5e0ab85a21c4b2b64b665f74c290ce2) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Results: rerun both benchmarks with the new ranking
+- [`eb018be`](https://github.com/zkp6c4vr89-coder/docsearch/commit/eb018be0e17aefc7436a34956949bf7650d589c0) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Ranking: weight fuzzy matches by 1 / (1 + distance)
+- [`0ed9441`](https://github.com/zkp6c4vr89-coder/docsearch/commit/0ed9441d89b39686ecac884a3d0e3f145d0a2c12) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Ranking: sublinear TF, (1 + log(freq)) \* idf
+- [`c702d7b`](https://github.com/zkp6c4vr89-coder/docsearch/commit/c702d7b83713da5e4968562c07c7cf21e1e72066) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Bench: add MAP@10 and NDCG@10 columns
+- [`1604923`](https://github.com/zkp6c4vr89-coder/docsearch/commit/16049236f614f363723f2dd4e307ff87b7aa1e5b) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · README: searching, evaluation, benchmark and Windows build steps
+- [`8f8daef`](https://github.com/zkp6c4vr89-coder/docsearch/commit/8f8daef950b7cb46660e1b0cc4c28bbc472748e6) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Fix a format-truncation warning in the MinGW build
+- [`eb6eb79`](https://github.com/zkp6c4vr89-coder/docsearch/commit/eb6eb791acc0a84bd5d2e19522ba3b54e7c1805a) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Bench: shared search, timing-only mode, memory estimate, 20 Newsgroup…
+- [`eaa2e60`](https://github.com/zkp6c4vr89-coder/docsearch/commit/eaa2e60724c5873b3081420bd8a63d993c63ebc7) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Tests: query parsing, fuzzy fallback, phrases, prefixes, linear vs in…
+- [`660c004`](https://github.com/zkp6c4vr89-coder/docsearch/commit/660c00417a4edfc122ac8c5959d5545de45919f1) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Evaluation: read cran.qry.xml by position and add menu option 11
+- [`4fafb63`](https://github.com/zkp6c4vr89-coder/docsearch/commit/4fafb63b0f0f754619da22bb1da6235a1ba6e548) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Search: quoted phrases, prefix\* words, fuzzy fallback and a fuzzy toggle
+- [`ea8f3d0`](https://github.com/zkp6c4vr89-coder/docsearch/commit/ea8f3d04c3ec5d617344f95d7f27d7eab67374b1) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Rank search results with TF-IDF in one shared function
+
 **Dec 8, 2026**
 
 - [`c147e2e`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/c147e2e4a4f7439ac465db827642e10e0b352f39) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Point the notify cron and README at uniwashi.vercel.app
 - [`82c878a`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/82c878af8e266d69e4371a6b6ad931b6f91c00d2) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Rename the app to Uniwash
-- [`cd32c2c`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/cd32c2c36b84f9521c8a26a09e14872fc2b17f23) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · README: what UniFlow is, why, how it works, testing and future plans
-- [`ef77c32`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/ef77c32a2e4c337a6f12302c5e13c7149fce0fef) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Rename the app to UniFlow
-- [`65dc1ed`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/65dc1ed5f10f7501fac8a76898eb957535222672) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Update README.md
-
-**Dec 7, 2026**
-
-- [`f757055`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/f75705520258e6dc149bc2561a438cfba794be2a) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · feat: send due notifications every 30s with pg\_cron
-- [`b31ceab`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/b31ceabdb84f8131e2915ba2e371e7331336bf6c) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · feat: installable app manifest and icon
-- [`3d0bf14`](https://github.com/zkp6c4vr89-coder/Moola/commit/3d0bf14b37c73faee9e520e142efb42439ad6fed) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Remove Moola's GitHub backup cron (human-approved)
-- [`3bafa50`](https://github.com/zkp6c4vr89-coder/Moola/commit/3bafa5015045ec165d176b22f21c59166cedd254) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Ignore editor and Cloudflare local state (.vscode, .wrangler, .cloudf…
-- [`ea5e9ec`](https://github.com/zkp6c4vr89-coder/Moola/commit/ea5e9ec2102180b181eae7db44d425893b651dc1) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Raise Moola min\_trade\_value $50 -&gt; $1,000 (review 2026-11 proposal 2,…
-
-**Dec 3, 2026**
-
-- [`eaf2bd5`](https://github.com/zkp6c4vr89-coder/Moola/commit/eaf2bd5ae9bc90b10d320b62c3fe815331006c52) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · daybot: spread limit 10 -&gt; 25 bps (free IEX quotes read wider than th…
-
-**Nov 30, 2026**
-
-- [`47372c7`](https://github.com/zkp6c4vr89-coder/docsearch/commit/47372c77ddfea3cef9082c472796a8edf4109020) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Bench: fail on an empty collection; explain query numbering
-- [`9fd9c92`](https://github.com/zkp6c4vr89-coder/docsearch/commit/9fd9c92a04f2499874f496fbf66574587f069fc8) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Add benchmark: latency and precision per search mode on Cranfield
-- [`b3335ce`](https://github.com/zkp6c4vr89-coder/docsearch/commit/b3335ce504175379c0a6a9393a540f18aab40ca0) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Add phrase search: index filter, then adjacent-word check
-- [`4474bc5`](https://github.com/zkp6c4vr89-coder/docsearch/commit/4474bc50810ee34fb7fefca555c6df1ff487f841) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Keep the best matches, not the first; add prefix (wildcard) term search
 <!-- changelog:end -->
 
 <sub>The cards are animated SVGs, redrawn by a GitHub Action every 2 hours (<code>scripts/render_readme_cards.py</code>). The swirl behind the header is the ink shader from my Mahjong roguelike, ported to Python.</sub>

@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-09",
+ "fetched_at": "2026-12-10",
  "created_at": "2026-07-18T07:32:41Z",
  "public_repos": 11,
- "total_contributions": 506,
- "total_commits": 168,
+ "total_contributions": 533,
+ "total_commits": 189,
  "weeks": [
   [
    [
@@ -1580,7 +1580,7 @@
    ],
    [
     "2026-12-09",
-    0
+    27
    ]
   ]
  ],
@@ -1612,6 +1612,110 @@
  },
  "commits": [
   {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "1d5555b",
+   "message": "Results: rerun benchmarks with best-variant-per-word scoring",
+   "date": "2026-12-09T06:17:08Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/1d5555b8acbbc5f5f0392a5837fcbeda20f6d2cb"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "3d7f1a1",
+   "message": "Ranking: per typed word, count only the best-scoring variant",
+   "date": "2026-12-09T06:15:34Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/3d7f1a13ee0f5953d5ac5cdcff6996dc7ba924c7"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "0c6fec9",
+   "message": "Results: rerun both benchmarks with the new ranking",
+   "date": "2026-12-09T05:53:51Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/0c6fec9ea5e0ab85a21c4b2b64b665f74c290ce2"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "eb018be",
+   "message": "Ranking: weight fuzzy matches by 1 / (1 + distance)",
+   "date": "2026-12-09T05:53:10Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/eb018be0e17aefc7436a34956949bf7650d589c0"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "0ed9441",
+   "message": "Ranking: sublinear TF, (1 + log(freq)) * idf",
+   "date": "2026-12-09T05:50:18Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/0ed9441d89b39686ecac884a3d0e3f145d0a2c12"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "c702d7b",
+   "message": "Bench: add MAP@10 and NDCG@10 columns",
+   "date": "2026-12-09T05:48:16Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/c702d7b83713da5e4968562c07c7cf21e1e72066"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "1604923",
+   "message": "README: searching, evaluation, benchmark and Windows build steps",
+   "date": "2026-12-09T05:41:09Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/16049236f614f363723f2dd4e307ff87b7aa1e5b"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "8f8daef",
+   "message": "Fix a format-truncation warning in the MinGW build",
+   "date": "2026-12-09T05:40:36Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/8f8daef950b7cb46660e1b0cc4c28bbc472748e6"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "eb6eb79",
+   "message": "Bench: shared search, timing-only mode, memory estimate, 20 Newsgroup\u2026",
+   "date": "2026-12-09T05:39:51Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/eb6eb791acc0a84bd5d2e19522ba3b54e7c1805a"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "eaa2e60",
+   "message": "Tests: query parsing, fuzzy fallback, phrases, prefixes, linear vs in\u2026",
+   "date": "2026-12-09T05:39:32Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/eaa2e60724c5873b3081420bd8a63d993c63ebc7"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "660c004",
+   "message": "Evaluation: read cran.qry.xml by position and add menu option 11",
+   "date": "2026-12-09T05:36:54Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/660c00417a4edfc122ac8c5959d5545de45919f1"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "4fafb63",
+   "message": "Search: quoted phrases, prefix* words, fuzzy fallback and a fuzzy toggle",
+   "date": "2026-12-09T05:35:52Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/4fafb63b0f0f754619da22bb1da6235a1ba6e548"
+  },
+  {
+   "repo": "docsearch",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "sha": "ea8f3d0",
+   "message": "Rank search results with TF-IDF in one shared function",
+   "date": "2026-12-09T05:33:45Z",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/ea8f3d04c3ec5d617344f95d7f27d7eab67374b1"
+  },
+  {
    "repo": "laundry-board",
    "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
    "sha": "c147e2e",
@@ -1626,110 +1730,6 @@
    "message": "Rename the app to Uniwash",
    "date": "2026-12-08T00:46:02Z",
    "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/82c878af8e266d69e4371a6b6ad931b6f91c00d2"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "cd32c2c",
-   "message": "README: what UniFlow is, why, how it works, testing and future plans",
-   "date": "2026-12-08T00:44:58Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/cd32c2c36b84f9521c8a26a09e14872fc2b17f23"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "ef77c32",
-   "message": "Rename the app to UniFlow",
-   "date": "2026-12-08T00:44:58Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/ef77c32a2e4c337a6f12302c5e13c7149fce0fef"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "65dc1ed",
-   "message": "Update README.md",
-   "date": "2026-12-07T16:56:34Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/65dc1ed5f10f7501fac8a76898eb957535222672"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "f757055",
-   "message": "feat: send due notifications every 30s with pg_cron",
-   "date": "2026-12-07T15:35:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/f75705520258e6dc149bc2561a438cfba794be2a"
-  },
-  {
-   "repo": "laundry-board",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
-   "sha": "b31ceab",
-   "message": "feat: installable app manifest and icon",
-   "date": "2026-12-07T15:35:24Z",
-   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/b31ceabdb84f8131e2915ba2e371e7331336bf6c"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "3d0bf14",
-   "message": "Remove Moola's GitHub backup cron (human-approved)",
-   "date": "2026-12-07T03:56:33Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/3d0bf14b37c73faee9e520e142efb42439ad6fed"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "3bafa50",
-   "message": "Ignore editor and Cloudflare local state (.vscode, .wrangler, .cloudf\u2026",
-   "date": "2026-12-07T03:56:22Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/3bafa5015045ec165d176b22f21c59166cedd254"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "ea5e9ec",
-   "message": "Raise Moola min_trade_value $50 -> $1,000 (review 2026-11 proposal 2,\u2026",
-   "date": "2026-12-07T03:53:31Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/ea5e9ec2102180b181eae7db44d425893b651dc1"
-  },
-  {
-   "repo": "Moola",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
-   "sha": "eaf2bd5",
-   "message": "daybot: spread limit 10 -> 25 bps (free IEX quotes read wider than th\u2026",
-   "date": "2026-12-02T16:36:30Z",
-   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/eaf2bd5ae9bc90b10d320b62c3fe815331006c52"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "47372c7",
-   "message": "Bench: fail on an empty collection; explain query numbering",
-   "date": "2026-11-30T15:50:30Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/47372c77ddfea3cef9082c472796a8edf4109020"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "9fd9c92",
-   "message": "Add benchmark: latency and precision per search mode on Cranfield",
-   "date": "2026-11-30T15:44:48Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/9fd9c92a04f2499874f496fbf66574587f069fc8"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "b3335ce",
-   "message": "Add phrase search: index filter, then adjacent-word check",
-   "date": "2026-11-30T15:36:54Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/b3335ce504175379c0a6a9393a540f18aab40ca0"
-  },
-  {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "4474bc5",
-   "message": "Keep the best matches, not the first; add prefix (wildcard) term search",
-   "date": "2026-11-30T15:33:21Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/4474bc50810ee34fb7fefca555c6df1ff487f841"
   }
  ]
 }
