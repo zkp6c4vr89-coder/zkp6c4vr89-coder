@@ -2,8 +2,8 @@
  "fetched_at": "2027-01-01",
  "created_at": "2026-07-18T07:32:41Z",
  "public_repos": 11,
- "total_contributions": 577,
- "total_commits": 202,
+ "total_contributions": 581,
+ "total_commits": 204,
  "weeks": [
   [
    [
@@ -1358,11 +1358,11 @@
   [
    [
     "2026-11-08",
-    15
+    13
    ],
    [
     "2026-11-09",
-    11
+    13
    ],
    [
     "2026-11-10",
@@ -1412,13 +1412,13 @@
    ],
    [
     "2026-11-21",
-    15
+    14
    ]
   ],
   [
    [
     "2026-11-22",
-    10
+    11
    ],
    [
     "2026-11-23",
@@ -1532,13 +1532,13 @@
    ],
    [
     "2026-12-19",
-    4
+    3
    ]
   ],
   [
    [
     "2026-12-20",
-    1
+    2
    ],
    [
     "2026-12-21",
@@ -1588,34 +1588,34 @@
    ],
    [
     "2027-01-01",
-    2
+    6
    ]
   ]
  ],
  "repos": {
-  "mahjong-roguelike": {
-   "description": "Score-building roguelike with real Mahjong hands. Godot 4.7, made for the Xsolla Game Jam 2026.",
-   "url": "https://github.com/zkp6c4vr89-coder/mahjong-roguelike",
-   "stars": 0,
-   "language": "HTML"
-  },
   "ascii-studio-web": {
-   "description": "ASCII Studio for the web: photos, videos and webcam to colourful ASCII art, on-device with WebGL2.",
+   "description": "Turns photos, videos and your webcam into colourful ASCII art, all on your own device.",
    "url": "https://github.com/zkp6c4vr89-coder/ascii-studio-web",
    "stars": 0,
    "language": "JavaScript"
   },
   "Moola": {
-   "description": "Paper-trading bot that runs a rules-based strategy daily, logs results, and gets its strategy revised by an AI coding agent on a weekly/monthly review cycle. Paper money only.",
+   "description": "A paper-trading bot: fake money on real markets. Trades daily and logs every result.",
    "url": "https://github.com/zkp6c4vr89-coder/Moola",
    "stars": 0,
    "language": "Python"
   },
-  "tiktok-xhs-signing-analysis": {
-   "description": "Reproducible study of client-side request-signing (TikTok web VM, Xiaohongshu x-s): deobfuscation & VM tooling, paper. No signer released.",
-   "url": "https://github.com/zkp6c4vr89-coder/tiktok-xhs-signing-analysis",
+  "laundry-board": {
+   "description": "Uniwash: live washer and dryer timers for campus laundry rooms. ILMU Hackathon.",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board",
    "stars": 0,
-   "language": "TeX"
+   "language": "TypeScript"
+  },
+  "docsearch": {
+   "description": "A search engine in plain C. Ranks its results, and handles typos, prefixes and phrases.",
+   "url": "https://github.com/zkp6c4vr89-coder/docsearch",
+   "stars": 0,
+   "language": "C"
   }
  },
  "commits": [
@@ -1684,60 +1684,60 @@
    "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/eb018be0e17aefc7436a34956949bf7650d589c0"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "0ed9441",
-   "message": "Ranking: sublinear TF, (1 + log(freq)) * idf",
-   "date": "2026-12-09T05:50:18Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/0ed9441d89b39686ecac884a3d0e3f145d0a2c12"
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "c147e2e",
+   "message": "Point the notify cron and README at uniwashi.vercel.app",
+   "date": "2026-12-08T00:48:06Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/c147e2e4a4f7439ac465db827642e10e0b352f39"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "c702d7b",
-   "message": "Bench: add MAP@10 and NDCG@10 columns",
-   "date": "2026-12-09T05:48:16Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/c702d7b83713da5e4968562c07c7cf21e1e72066"
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "82c878a",
+   "message": "Rename the app to Uniwash",
+   "date": "2026-12-08T00:46:02Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/82c878af8e266d69e4371a6b6ad931b6f91c00d2"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "1604923",
-   "message": "README: searching, evaluation, benchmark and Windows build steps",
-   "date": "2026-12-09T05:41:09Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/16049236f614f363723f2dd4e307ff87b7aa1e5b"
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "cd32c2c",
+   "message": "README: what UniFlow is, why, how it works, testing and future plans",
+   "date": "2026-12-08T00:44:58Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/cd32c2c36b84f9521c8a26a09e14872fc2b17f23"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "8f8daef",
-   "message": "Fix a format-truncation warning in the MinGW build",
-   "date": "2026-12-09T05:40:36Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/8f8daef950b7cb46660e1b0cc4c28bbc472748e6"
+   "repo": "laundry-board",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/laundry-board",
+   "sha": "ef77c32",
+   "message": "Rename the app to UniFlow",
+   "date": "2026-12-08T00:44:58Z",
+   "url": "https://github.com/zkp6c4vr89-coder/laundry-board/commit/ef77c32a2e4c337a6f12302c5e13c7149fce0fef"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "eb6eb79",
-   "message": "Bench: shared search, timing-only mode, memory estimate, 20 Newsgroup\u2026",
-   "date": "2026-12-09T05:39:51Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/eb6eb791acc0a84bd5d2e19522ba3b54e7c1805a"
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "3d0bf14",
+   "message": "Remove Moola's GitHub backup cron (human-approved)",
+   "date": "2026-12-07T03:56:33Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/3d0bf14b37c73faee9e520e142efb42439ad6fed"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "eaa2e60",
-   "message": "Tests: query parsing, fuzzy fallback, phrases, prefixes, linear vs in\u2026",
-   "date": "2026-12-09T05:39:32Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/eaa2e60724c5873b3081420bd8a63d993c63ebc7"
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "3bafa50",
+   "message": "Ignore editor and Cloudflare local state (.vscode, .wrangler, .cloudf\u2026",
+   "date": "2026-12-07T03:56:22Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/3bafa5015045ec165d176b22f21c59166cedd254"
   },
   {
-   "repo": "docsearch",
-   "repo_url": "https://github.com/zkp6c4vr89-coder/docsearch",
-   "sha": "660c004",
-   "message": "Evaluation: read cran.qry.xml by position and add menu option 11",
-   "date": "2026-12-09T05:36:54Z",
-   "url": "https://github.com/zkp6c4vr89-coder/docsearch/commit/660c00417a4edfc122ac8c5959d5545de45919f1"
+   "repo": "Moola",
+   "repo_url": "https://github.com/zkp6c4vr89-coder/Moola",
+   "sha": "ea5e9ec",
+   "message": "Raise Moola min_trade_value $50 -> $1,000 (review 2026-11 proposal 2,\u2026",
+   "date": "2026-12-07T03:53:31Z",
+   "url": "https://github.com/zkp6c4vr89-coder/Moola/commit/ea5e9ec2102180b181eae7db44d425893b651dc1"
   }
  ]
 }

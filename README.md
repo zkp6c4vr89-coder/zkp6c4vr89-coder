@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zkp6c4vr89-coder.github.io/"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/hero-light.svg" /><img src="./cards/hero.svg" width="100%" alt="Nandhu: Computer Science student at UNM. I build games, ASCII art tools and small bots." /></picture></a>
+  <a href="https://zkp6c4vr89-coder.github.io/"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/hero-light.svg" /><img src="./cards/hero.svg" width="100%" alt="Nandhu: Computer Science student at UNM. I build web apps, ASCII art tools and small bots." /></picture></a>
 </p>
 
 <p align="center">
@@ -11,11 +11,27 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zkp6c4vr89-coder/mahjong-roguelike"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-mahjong-roguelike-light.svg" /><img src="./cards/repo-mahjong-roguelike.svg" width="49%" alt="mahjong-roguelike" /></picture></a>
   <a href="https://github.com/zkp6c4vr89-coder/ascii-studio-web"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-ascii-studio-web-light.svg" /><img src="./cards/repo-ascii-studio-web.svg" width="49%" alt="ascii-studio-web" /></picture></a>
   <a href="https://github.com/zkp6c4vr89-coder/Moola"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-moola-light.svg" /><img src="./cards/repo-moola.svg" width="49%" alt="Moola" /></picture></a>
-  <a href="https://github.com/zkp6c4vr89-coder/tiktok-xhs-signing-analysis"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-tiktok-xhs-signing-analysis-light.svg" /><img src="./cards/repo-tiktok-xhs-signing-analysis.svg" width="49%" alt="tiktok-xhs-signing-analysis" /></picture></a>
+  <a href="https://github.com/zkp6c4vr89-coder/laundry-board"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-laundry-board-light.svg" /><img src="./cards/repo-laundry-board.svg" width="49%" alt="laundry-board" /></picture></a>
+  <a href="https://github.com/zkp6c4vr89-coder/docsearch"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-docsearch-light.svg" /><img src="./cards/repo-docsearch.svg" width="49%" alt="docsearch" /></picture></a>
 </p>
+
+### Working on now
+
+- **[ASCII Studio](https://zkp6c4vr89-coder.github.io/)**: ASCII art from photos, videos and your webcam, on the [web](https://github.com/zkp6c4vr89-coder/ascii-studio-web), as a [browser extension](https://github.com/zkp6c4vr89-coder/ascii-studio-extension) and on the [desktop](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop)
+- **[Moola](https://github.com/zkp6c4vr89-coder/Moola)**: a bot that trades fake money on real markets every day
+- **[Uniwash](https://github.com/zkp6c4vr89-coder/laundry-board)**: live laundry timers for the halls at the University of Nottingham Malaysia
+- **[holidays](https://github.com/zkp6c4vr89-coder/holidays)**: a pull request adding Malaysia's extra 2026 state holidays to the Python library, waiting for review
+- Not public yet: a traffic model built from open map data, and a few Roblox games
+
+### Finished lately
+
+- **[DocSearch](https://github.com/zkp6c4vr89-coder/docsearch)**: a search engine in plain C, written with three teammates
+- **[Mahjong Roguelike](https://github.com/zkp6c4vr89-coder/mahjong-roguelike)**: real Mahjong hands and rule-bending charms, made in 48 hours. [Play it](https://www.gamepix.com/jams/xsolla-game-jam-28-nov/play/L9GOJ5)
+- **[How TikTok and Xiaohongshu sign requests](https://github.com/zkp6c4vr89-coder/tiktok-xhs-signing-analysis)**: two papers, with the tools and data behind them
+
+Everything else, papers included, is on **[The Nandhu Record](https://nandhu-record.vercel.app)**.
 
 ### Changelog
 
@@ -35,13 +51,19 @@ What I've been committing lately, across my public repos. Updated every 2 hours.
 - [`3d7f1a1`](https://github.com/zkp6c4vr89-coder/docsearch/commit/3d7f1a13ee0f5953d5ac5cdcff6996dc7ba924c7) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Ranking: per typed word, count only the best-scoring variant
 - [`0c6fec9`](https://github.com/zkp6c4vr89-coder/docsearch/commit/0c6fec9ea5e0ab85a21c4b2b64b665f74c290ce2) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Results: rerun both benchmarks with the new ranking
 - [`eb018be`](https://github.com/zkp6c4vr89-coder/docsearch/commit/eb018be0e17aefc7436a34956949bf7650d589c0) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Ranking: weight fuzzy matches by 1 / (1 + distance)
-- [`0ed9441`](https://github.com/zkp6c4vr89-coder/docsearch/commit/0ed9441d89b39686ecac884a3d0e3f145d0a2c12) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Ranking: sublinear TF, (1 + log(freq)) \* idf
-- [`c702d7b`](https://github.com/zkp6c4vr89-coder/docsearch/commit/c702d7b83713da5e4968562c07c7cf21e1e72066) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Bench: add MAP@10 and NDCG@10 columns
-- [`1604923`](https://github.com/zkp6c4vr89-coder/docsearch/commit/16049236f614f363723f2dd4e307ff87b7aa1e5b) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · README: searching, evaluation, benchmark and Windows build steps
-- [`8f8daef`](https://github.com/zkp6c4vr89-coder/docsearch/commit/8f8daef950b7cb46660e1b0cc4c28bbc472748e6) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Fix a format-truncation warning in the MinGW build
-- [`eb6eb79`](https://github.com/zkp6c4vr89-coder/docsearch/commit/eb6eb791acc0a84bd5d2e19522ba3b54e7c1805a) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Bench: shared search, timing-only mode, memory estimate, 20 Newsgroup…
-- [`eaa2e60`](https://github.com/zkp6c4vr89-coder/docsearch/commit/eaa2e60724c5873b3081420bd8a63d993c63ebc7) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Tests: query parsing, fuzzy fallback, phrases, prefixes, linear vs in…
-- [`660c004`](https://github.com/zkp6c4vr89-coder/docsearch/commit/660c00417a4edfc122ac8c5959d5545de45919f1) [docsearch](https://github.com/zkp6c4vr89-coder/docsearch) · Evaluation: read cran.qry.xml by position and add menu option 11
+
+**Dec 8, 2026**
+
+- [`c147e2e`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/c147e2e4a4f7439ac465db827642e10e0b352f39) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Point the notify cron and README at uniwashi.vercel.app
+- [`82c878a`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/82c878af8e266d69e4371a6b6ad931b6f91c00d2) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Rename the app to Uniwash
+- [`cd32c2c`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/cd32c2c36b84f9521c8a26a09e14872fc2b17f23) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · README: what UniFlow is, why, how it works, testing and future plans
+- [`ef77c32`](https://github.com/zkp6c4vr89-coder/laundry-board/commit/ef77c32a2e4c337a6f12302c5e13c7149fce0fef) [laundry-board](https://github.com/zkp6c4vr89-coder/laundry-board) · Rename the app to UniFlow
+
+**Dec 7, 2026**
+
+- [`3d0bf14`](https://github.com/zkp6c4vr89-coder/Moola/commit/3d0bf14b37c73faee9e520e142efb42439ad6fed) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Remove Moola's GitHub backup cron (human-approved)
+- [`3bafa50`](https://github.com/zkp6c4vr89-coder/Moola/commit/3bafa5015045ec165d176b22f21c59166cedd254) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Ignore editor and Cloudflare local state (.vscode, .wrangler, .cloudf…
+- [`ea5e9ec`](https://github.com/zkp6c4vr89-coder/Moola/commit/ea5e9ec2102180b181eae7db44d425893b651dc1) [Moola](https://github.com/zkp6c4vr89-coder/Moola) · Raise Moola min\_trade\_value $50 -&gt; $1,000 (review 2026-11 proposal 2,…
 <!-- changelog:end -->
 
 <sub>The cards are animated SVGs, redrawn by a GitHub Action every 2 hours (<code>scripts/render_readme_cards.py</code>). The swirl behind the header is the ink shader from my Mahjong roguelike, ported to Python.</sub>

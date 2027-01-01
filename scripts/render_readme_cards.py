@@ -35,16 +35,24 @@ from PIL import Image
 LOGIN = "zkp6c4vr89-coder"
 NAME = "Nandhu"
 TAGLINE = "Computer Science student at UNM."
-BLURB = "I build games, ASCII art tools and small bots."
-CHIPS = ["Semenyih, Malaysia", "ascii.studio", "Godot · Python · JS · C"]
-# Featured repos, in order, with an accent key from the theme. Descriptions/languages are fetched live.
+BLURB = "I build web apps, ASCII art tools and small bots."
+CHIPS = ["Semenyih, Malaysia", "ascii.studio", "TypeScript · Python · C"]
+# Featured repos, in order, with an accent key from the theme. Languages are fetched live, and so are the
+# descriptions of any repo that is not in DESCRIPTIONS.
 FEATURED = [
-    ("mahjong-roguelike", "amber"),
     ("ascii-studio-web", "cyan"),
     ("Moola", "green"),
-    ("tiktok-xhs-signing-analysis", "violet"),
+    ("laundry-board", "amber"),
+    ("docsearch", "violet"),
 ]
+DESCRIPTIONS = {
+    "ascii-studio-web": "Turns photos, videos and your webcam into colourful ASCII art, all on your own device.",
+    "Moola": "A paper-trading bot: fake money on real markets. Trades daily and logs every result.",
+    "laundry-board": "Uniwash: live washer and dryer timers for campus laundry rooms. ILMU Hackathon.",
+    "docsearch": "A search engine in plain C. Ranks its results, and handles typos, prefixes and phrases.",
+}
 CHANGELOG_SIZE = 15          # commits listed in the README changelog
+CHANGELOG_PER_REPO = 4       # so one busy repo cannot fill the list
 CHANGELOG_TZ = dt.timezone(dt.timedelta(hours=8))  # dates shown in Malaysia time
 README = Path(__file__).resolve().parent.parent / "README.md"
 
@@ -145,7 +153,13 @@ def fetch_commits(token: str) -> list[dict]:
             out.append({"repo": r["name"], "repo_url": r["url"], "sha": c["abbreviatedOid"],
                         "message": c["messageHeadline"], "date": c["committedDate"], "url": c["url"]})
     out.sort(key=lambda c: c["date"], reverse=True)
-    return out[:CHANGELOG_SIZE]
+    seen: dict[str, int] = {}
+    picked = []
+    for c in out:
+        seen[c["repo"]] = seen.get(c["repo"], 0) + 1
+        if seen[c["repo"]] <= CHANGELOG_PER_REPO:
+            picked.append(c)
+    return picked[:CHANGELOG_SIZE]
 
 
 def fetch() -> dict:
@@ -160,7 +174,7 @@ def fetch() -> dict:
 
     def repo(name: str) -> dict:
         n = repos.get(name) or {}
-        return {"description": n.get("description") or "",
+        return {"description": DESCRIPTIONS.get(name) or n.get("description") or "",
                 "url": n.get("url") or f"https://github.com/{LOGIN}/{name}",
                 "stars": n.get("stargazerCount", 0),
                 "language": (n.get("primaryLanguage") or {}).get("name") or ""}
