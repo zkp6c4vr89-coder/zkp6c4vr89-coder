@@ -413,14 +413,13 @@ def hero(d: dict, frames: list[str]) -> str:
              f'{anim("rise", 0.8, 0.85)}>{escape(TAGLINE)}</text>')
     b.append(f'<text x="42" y="246" class="serif" font-size="21" fill="{T["body"]}" '
              f'{anim("rise", 0.8, 1.0)}>{escape(BLURB)}</text>')
-    x = 42
-    for i, chip in enumerate(CHIPS):
-        w = 22 + len(chip) * 7.8
-        b.append(f'<g {anim("pop", 0.5, 1.25 + i * 0.12, "left")}>'
-                 f'<rect x="{x}" y="270" width="{w:.0f}" height="26" rx="13" fill="{T["bg"]}" fill-opacity=".55" '
-                 f'stroke="{T["line"]}" stroke-width="1.5"/>'
-                 f'<text x="{x + 11}" y="288" class="mono" font-size="13" fill="{T["text"]}">{escape(chip)}</text></g>')
-        x += w + 10
+    # plain labels with a square marker, like the legend on the stats card
+    x = 43
+    for i, (chip, accent) in enumerate(zip(CHIPS, ("cyan", "amber", "green"))):
+        b.append(f'<g {anim("fade", 0.6, 1.25 + i * 0.12)}>'
+                 f'<rect x="{x}" y="278" width="8" height="8" fill="{T[accent]}"/>'
+                 f'<text x="{x + 15}" y="287" class="mono" font-size="13" fill="{T["body"]}">{escape(chip)}</text></g>')
+        x += 15 + len(chip) * 7.8 + 24
     rows = ascii_sphere(24, 46)
     b.append('<g class="mono" font-size="11" fill="url(#art)">')
     for i, row in enumerate(rows):
