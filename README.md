@@ -20,7 +20,7 @@
 ### Working on now
 
 - **[ASCII Studio](https://zkp6c4vr89-coder.github.io/)**: ASCII art from photos, videos and your webcam, on the [web](https://github.com/zkp6c4vr89-coder/ascii-studio-web), as a [browser extension](https://github.com/zkp6c4vr89-coder/ascii-studio-extension) and on the [desktop](https://github.com/zkp6c4vr89-coder/ascii-studio-desktop)
-- **[Moola](https://github.com/zkp6c4vr89-coder/Moola)**: a bot that trades fake money on real markets every day
+- **[Moola](https://github.com/zkp6c4vr89-coder/Moola)**: a bot that checks real markets every day and trades fake money when the trend changes
 - **[Uniwash](https://github.com/zkp6c4vr89-coder/laundry-board)**: live laundry timers for the halls at the University of Nottingham Malaysia
 - **[holidays](https://github.com/zkp6c4vr89-coder/holidays)**: a pull request adding Malaysia's extra 2026 state holidays to the Python library, waiting for review
 - Not public yet: a traffic model built from open map data, and a few Roblox games

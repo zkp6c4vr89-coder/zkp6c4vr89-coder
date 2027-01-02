@@ -48,7 +48,7 @@ FEATURED = [
 ]
 DESCRIPTIONS = {
     "ascii-studio-web": "Turns photos, videos and your webcam into ASCII art, all on your own device.",
-    "Moola": "Trades fake money on real markets every day, and logs every result.",
+    "Moola": "Checks real markets every day, and trades fake money when the trend changes.",
     "laundry-board": "Live washer and dryer timers for the laundry rooms at my uni. ILMU Hackathon.",
     "docsearch": "A search engine in plain C that forgives your typos. Built with three teammates.",
 }
