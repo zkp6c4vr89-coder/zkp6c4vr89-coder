@@ -18,6 +18,7 @@ the frames loop seamlessly, and the frames crossfade inside the SVG.
 from __future__ import annotations
 
 import base64
+import csv
 import datetime as dt
 import io
 import json
@@ -46,11 +47,12 @@ FEATURED = [
     ("docsearch", "violet"),
 ]
 DESCRIPTIONS = {
-    "ascii-studio-web": "Turns photos, videos and your webcam into colourful ASCII art, all on your own device.",
-    "Moola": "A paper-trading bot: fake money on real markets. Trades daily and logs every result.",
-    "laundry-board": "Uniwash: live washer and dryer timers for campus laundry rooms. ILMU Hackathon.",
-    "docsearch": "A search engine in plain C. Ranks its results, and handles typos, prefixes and phrases.",
+    "ascii-studio-web": "Turns photos, videos and your webcam into ASCII art, all on your own device.",
+    "Moola": "Trades fake money on real markets every day, and logs every result.",
+    "laundry-board": "Live washer and dryer timers for the laundry rooms at my uni. ILMU Hackathon.",
+    "docsearch": "A search engine in plain C that forgives your typos. Built with three teammates.",
 }
+TITLES = {"ascii-studio-web": "ASCII Studio", "laundry-board": "Uniwash", "docsearch": "DocSearch"}
 CHANGELOG_SIZE = 15          # commits listed in the README changelog
 CHANGELOG_PER_REPO = 4       # so one busy repo cannot fill the list
 CHANGELOG_TZ = dt.timezone(dt.timedelta(hours=8))  # dates shown in Malaysia time
@@ -67,7 +69,7 @@ STATIC = os.environ.get("STATIC") == "1"
 
 THEMES = {
     "dark": dict(
-        bg="#0f1216", text="#ece8df", body="#c9c5bc", muted="#8b919c", line="#262b33", bar="#2a313b",
+        bg="#0f1216", panel="#090c0f", text="#ece8df", body="#c9c5bc", muted="#8b919c", line="#262b33", bar="#2a313b",
         cyan="#56d4dd", amber="#f2b84b", coral="#ff7b72", violet="#b392f0", green="#7ee787",
         levels=["#181c23", "#173843", "#1b5f6b", "#2a95a3", "#56d4dd"],
         # ink shader colours: base, swirl, accent left, accent right
@@ -75,7 +77,7 @@ THEMES = {
         scrim=0.5,
     ),
     "light": dict(
-        bg="#faf8f3", text="#1c1f24", body="#3d4148", muted="#6b7079", line="#e2ddd2", bar="#dcd6ca",
+        bg="#faf8f3", panel="#f0ece1", text="#1c1f24", body="#3d4148", muted="#6b7079", line="#e2ddd2", bar="#dcd6ca",
         cyan="#0f8a96", amber="#b7791f", coral="#cf3f4f", violet="#7353c2", green="#2f9e44",
         levels=["#ece8df", "#c3e5e8", "#82cbd2", "#3aa7b3", "#0f8a96"],
         ink=[(0.985, 0.97, 0.935), (0.84, 0.82, 0.77), (0.62, 0.85, 0.88), (0.86, 0.76, 0.95)],
@@ -162,6 +164,18 @@ def fetch_commits(token: str) -> list[dict]:
     return picked[:CHANGELOG_SIZE]
 
 
+def fetch_equity(token: str) -> list[list]:
+    """Moola's own public log: one [date, account value] per day."""
+    req = urllib.request.Request(f"https://api.github.com/repos/{LOGIN}/Moola/contents/logs/equity.csv", headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw", "User-Agent": LOGIN})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = csv.DictReader(io.StringIO(r.read().decode()))
+        by_day = {row["date"]: float(row["equity"]) for row in rows}
+    if len(by_day) < 2:
+        raise RuntimeError("Moola's equity log is empty")
+    return [[day, by_day[day]] for day in sorted(by_day)]
+
+
 def fetch() -> dict:
     # PROFILE_TOKEN (a fine-grained PAT of the profile owner) lets private contributions count;
     # the Action's own GITHUB_TOKEN only sees public ones.
@@ -188,6 +202,7 @@ def fetch() -> dict:
         "weeks": [[[d["date"], d["contributionCount"]] for d in w["contributionDays"]] for w in cal["weeks"]],
         "repos": {name: repo(name) for name, _ in FEATURED},
         "commits": fetch_commits(token),
+        "moola": fetch_equity(token),
     }
 
 
@@ -288,7 +303,6 @@ BASE_CSS = """
 @keyframes type{from{transform:scaleX(0)}}
 @keyframes blink{50%{opacity:0}}
 @keyframes reveal{0%,99%{opacity:0}}
-@keyframes drift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important} .smil{display:none}}
 """
 
@@ -506,38 +520,189 @@ def graph(d: dict) -> str:
     return svg(W, H, "".join(b), label=f"Contribution graph: {d['total_contributions']} contributions")
 
 
-MOTIFS = ["[1m][2p][3s][EW][RD][GD][9s]", ".:-=+*#%@%#*+=-:.", "$ /\\ \\/ $ /\\ /\\ \\/ ", "0x5f 0x3a 0x9c 0xe1 "]
+# Project cards: the top of each one shows what the project does.
+CARD_W, CARD_H, ART_H = 410, 262, 160
 
 
-def repo_card(name: str, accent_key: str, info: dict, idx: int) -> str:
-    W, H = 410, 176
-    accent = T[accent_key]
-    desc = info["description"] or "No description yet."
-    lines = textwrap.wrap(desc, 44)
-    if len(lines) > 3:
-        lines = lines[:3]
-        lines[-1] = lines[-1][:41].rstrip() + "…"
-    b = [f'<clipPath id="c{idx}"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>'
-         f'<rect x="1" y="1" width="5" height="{H - 2}" fill="{accent}" clip-path="url(#c{idx})"/>',
-         f'<g {anim("swing", 0.7, 0.1)}>']
-    b.append(f'<text x="26" y="42" class="mono" font-weight="700" font-size="17" fill="{T["text"]}">{escape(name)}</text>')
-    b.append(f'<text x="{W - 24}" y="42" text-anchor="end" class="mono" font-size="15" fill="{accent}">↗</text>')
-    for i, ln in enumerate(lines):
-        b.append(f'<text x="26" y="{72 + i * 21}" class="serif" font-size="17.5" fill="{T["body"]}" '
-                 f'{anim("fade", 0.5, 0.45 + i * 0.08)}>{escape(ln)}</text>')
-    lang = LANG_OVERRIDE.get(name, info["language"])
-    meta = lang + (f"   {info['stars']} stars" if info.get("stars") else "")
-    if lang:
-        b.append(f'<circle cx="31" cy="{H - 26}" r="5" fill="{LANG_COLORS.get(lang, T["muted"])}"/>'
-                 f'<text x="43" y="{H - 22}" class="mono" font-size="12" fill="{T["muted"]}" '
-                 f'xml:space="preserve">{escape(meta)}</text>')
+def sunset(w: int, h: int) -> np.ndarray:
+    """A small painted landscape for the ASCII Studio card: sky, sun, two ridges, water."""
+    u, v = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
+    aspect = w / h
+    hor = 0.66
+
+    def mix(a, b, t):
+        return np.array(a) * (1 - t[..., None]) + np.array(b) * t[..., None]
+
+    def sky(vv):
+        t = np.clip(vv / hor, 0, 1)
+        return np.where((t < 0.55)[..., None], mix((.13, .12, .34), (.72, .27, .45), np.clip(t / .55, 0, 1)),
+                        mix((.72, .27, .45), (1, .68, .36), np.clip((t - .55) / .45, 0, 1)))
+
+    col = sky(v)
+    clouds = np.clip(_fbm(u * 5, v * 16) * 2.4 - 1.05, 0, 1) * np.clip(1 - v / hor, 0, 1)
+    col = col + clouds[..., None] * np.array((.55, .3, .25))
+    r = np.hypot((u - 0.5) * aspect, v - 0.47)
+    col = col + (np.exp(-r * 3.2) * .5)[..., None] * np.array((1, .6, .25))
+    col = np.where((r < 0.19)[..., None], np.array((1, .93, .66)), col)
+    for k, (base, amp, freq, c) in enumerate(((.5, .34, 4.2, (.42, .2, .42)), (.6, .3, 6.5, (.16, .1, .25)))):
+        ridge = base + amp * (.5 - _fbm(u * freq + 7.3 * k + 2, np.full_like(u, 3.1 + k))) + .1 * np.cos((u - .5) * 6.28)
+        shade = np.clip((v - ridge) * 2.5, 0, 1)
+        col = np.where((v > ridge)[..., None], np.array(c) * (1 + .7 * shade[..., None]), col)
+    water = sky(2 * hor - v - .1) * .55
+    ripple = _vnoise(u * 16, v * 70)
+    path = np.exp(-((u - .5) * aspect / (.16 + (v - hor) * .7)) ** 2) * (ripple > .42)
+    water = water * (.7 + .5 * ripple[..., None]) + path[..., None] * np.array((1, .72, .4))
+    return np.clip(np.where((v > hor)[..., None], water, col), 0, 1)
+
+
+def webp(rgb: np.ndarray) -> str:
+    buf = io.BytesIO()
+    Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8), "RGB").save(buf, "WEBP", quality=86, method=6)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def art_ascii(d: dict, accent: str) -> tuple[str, str]:
+    """A photo and its ASCII version, with the line between them sweeping back and forth."""
+    W, H = CARD_W, ART_H
+    fs, cw, lh = 9, 5.4, 8
+    cols, rows = math.ceil(W / cw), H // lh
+    photo = sunset(W, H)
+    cells = sunset(cols, rows)
+    lum = cells @ np.array((.3, .59, .11))
+    rank = lum.ravel().argsort().argsort().reshape(lum.shape) / lum.size  # spread evenly over the characters
+    lum = .5 * rank + .5 * (lum - lum.min()) / (lum.max() - lum.min())
+    bright = cells / np.maximum(cells.max(axis=2, keepdims=True), .01)
+    ink = cells * .3 + bright * .7 * (.6 + .4 * lum[..., None])
+    b = [f'<defs><pattern id="ink" patternUnits="userSpaceOnUse" width="{W}" height="{H}">'
+         f'<image href="{webp(ink)}" width="{W}" height="{H}" preserveAspectRatio="none"/></pattern>'
+         f'<clipPath id="wipe"><rect x="{W / 2}" y="0" width="{W * 1.5}" height="{H}" class="sweep"/></clipPath></defs>',
+         f'<rect width="{W}" height="{H}" fill="#07080c"/>',
+         f'<g class="mono" font-weight="700" font-size="{fs}" fill="url(#ink)" style="font-variant-ligatures:none">']
+    for y in range(rows):
+        row = "".join(RAMP[min(9, int(1 + lum[y, x] * 8.99))] for x in range(cols))
+        b.append(f'<text x="0" y="{(y + 1) * lh - 1}" xml:space="preserve">{escape(row)}</text>')
     b.append("</g>")
-    motif = escape((MOTIFS[idx % len(MOTIFS)] + " ") * 6)
-    b.append(f'<clipPath id="m{idx}"><rect x="200" y="{H - 40}" width="{W - 220}" height="24"/></clipPath>'
-             f'<g clip-path="url(#m{idx})"><text x="200" y="{H - 22}" class="mono" font-size="11" fill="{accent}" '
-             f'opacity=".45" style="white-space:pre;animation:drift 18s linear infinite">'
-             f'{motif}{motif}</text></g>')
-    return svg(W, H, "".join(b), label=f"{name}: {desc}")
+    b.append(f'<g clip-path="url(#wipe)"><image href="{webp(photo)}" width="{W}" height="{H}"/></g>')
+    b.append(f'<rect x="{W / 2 - 1}" y="0" width="2" height="{H}" fill="#fff" class="sweep"/>')
+    css = ("@keyframes sweep{0%{transform:translateX(150px)}100%{transform:translateX(-150px)}}"
+           ".sweep{animation:sweep 6s cubic-bezier(.6,0,.4,1) infinite alternate}")
+    return "".join(b), css
+
+
+def art_moola(d: dict, accent: str) -> tuple[str, str]:
+    """The bot's real account value, from the log it commits every day."""
+    W, H = CARD_W, ART_H
+    vals = [v for _, v in d["moola"]]
+    start = 100_000
+    lo, hi = min(vals + [start]), max(vals + [start])
+    x0, x1, y0, y1 = 0, W - 30, 74, H - 20
+    pts = [(x0 + (x1 - x0) * i / (len(vals) - 1), y1 - (v - lo) / ((hi - lo) or 1) * (y1 - y0))
+           for i, v in enumerate(vals)]
+    line = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    sy = y1 - (start - lo) / ((hi - lo) or 1) * (y1 - y0)
+    ex, ey = pts[-1]
+    b = [f'<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{accent}" '
+         f'stop-opacity=".28"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>',
+         f'<text x="24" y="42" class="serif" font-size="32" fill="{T["text"]}">${vals[-1]:,.0f}</text>',
+         f'<text x="{W - 24}" y="30" text-anchor="end" class="mono" font-size="11" fill="{T["muted"]}">'
+         f'started with $100,000</text>',
+         f'<text x="{W - 24}" y="45" text-anchor="end" class="mono" font-size="11" fill="{T["muted"]}">'
+         f'day {len(vals)}, fake money</text>',
+         f'<line x1="0" x2="{W}" y1="{sy:.1f}" y2="{sy:.1f}" stroke="{T["muted"]}" stroke-opacity=".6" stroke-dasharray="2 5"/>',
+         f'<path d="{line}L{ex:.1f} {H}L0 {H}Z" fill="url(#area)" style="animation:fade 1s 1.2s both"/>',
+         f'<path d="{line}" fill="none" stroke="{accent}" stroke-width="2" stroke-linejoin="round" pathLength="1" '
+         f'class="draw"/>',
+         f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{accent}" class="ping"/>',
+         f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{accent}" style="animation:fade .3s 1.8s both"/>']
+    css = ("@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}"
+           ".draw{animation:draw 1.8s .2s cubic-bezier(.5,0,.3,1) both}"
+           "@keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(4);opacity:0}}"
+           ".ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s 2s infinite both}")
+    return "".join(b), css
+
+
+def art_uniwash(d: dict, accent: str) -> tuple[str, str]:
+    """A row of machines as the app shows them: running with a timer, done, or no timer."""
+    W = CARD_W
+    machines = [(24, .55), (7, .85), ("done", 1), (41, .2), (None, 0)]
+    mw, gap, top, mh = 62, 13, 22, 92
+    x = (W - (mw * 5 + gap * 4)) / 2
+    b = []
+    for i, (state, frac) in enumerate(machines):
+        on, done = isinstance(state, int), state == "done"
+        col = accent if on else T["green"] if done else T["muted"]
+        cx, cy, r = x + mw / 2, top + 55, 21
+        b.append(f'<g {anim("rise", 0.6, 0.1 + i * 0.09)}>'
+                 f'<rect x="{x}" y="{top}" width="{mw}" height="{mh}" rx="5" fill="{T["bg"]}" stroke="{T["bar"]}" stroke-width="1.5"/>'
+                 f'<line x1="{x}" x2="{x + mw}" y1="{top + 21}" y2="{top + 21}" stroke="{T["bar"]}" stroke-width="1.5"/>'
+                 f'<rect x="{x + 9}" y="{top + 8}" width="18" height="6" fill="{T["bar"]}"/>'
+                 f'<rect x="{x + mw - 15}" y="{top + 8}" width="6" height="6" fill="{col}"/>'
+                 f'<circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="none" stroke="{T["bar"]}" stroke-width="3"/>')
+        if frac:
+            b.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="none" stroke="{col}" stroke-width="3" pathLength="100" '
+                     f'stroke-dasharray="{frac * 100:.0f} 100" transform="rotate(-90 {cx} {cy})"/>')
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{r - 1}" fill="{T["panel"]}"/>')
+        if state is not None:  # clothes: tumbling while it runs, in a heap when done
+            heap = "".join(f'<rect x="{cx + dx - ww / 2}" y="{cy + dy - 4}" width="{ww}" height="8" rx="3" '
+                           f'transform="rotate({a} {cx + dx} {cy + dy})" fill="{T[c]}"/>' for dx, dy, ww, a, c in
+                           ((-8, 7, 17, 48, "cyan"), (2, 13, 18, -6, "coral"), (11, 6, 15, -52, "amber"), (0, 5, 14, 14, "violet")))
+            b.append(f'<g style="transform-box:view-box;transform-origin:{cx}px {cy}px;'
+                     f'{f"animation:spin {2.2 + i * .3:.1f}s linear infinite" if on else ""}">{heap}</g>')
+        label = f"{state} min" if on else state or "no timer"
+        b.append(f'<text x="{cx}" y="{top + mh + 21}" text-anchor="middle" class="mono" font-size="11.5" '
+                 f'fill="{T["text"] if on else col}">{label}</text></g>')
+        x += mw + gap
+    return "".join(b), "@keyframes spin{to{transform:rotate(360deg)}}"
+
+
+def art_docsearch(d: dict, accent: str) -> tuple[str, str]:
+    """A misspelt search, the program's own correction message, and ranked results."""
+    W = CARD_W
+    typed, fixed = "boundry", "boundary"
+    b = [f'<rect x="24" y="18" width="{W - 48}" height="30" rx="3" fill="{T["bg"]}" stroke="{accent}" stroke-width="1.5"/>',
+         f'<text x="36" y="38" class="mono" font-size="14" fill="{accent}">&gt;</text>']
+    for i, ch in enumerate(typed):
+        b.append(f'<text x="{54 + i * 8.4:.1f}" y="38" class="mono" font-size="14" fill="{T["text"]}" '
+                 f'style="animation:reveal {0.4 + i * 0.11:.2f}s both">{ch}</text>')
+    b.append(f'<rect x="{56 + len(typed) * 8.4:.1f}" y="26" width="8" height="15" fill="{accent}" '
+             f'style="animation:blink 1.1s steps(1) infinite"/>')
+    b.append(f'<text x="24" y="69" class="mono" font-size="11" fill="{T["muted"]}" style="animation:fade .4s 1.4s both">'
+             f'No exact match for "{typed}", using "{fixed}"</text>')
+    hits = [("the ", " layer over a flat plate", 44), ("airflow near the ", " of a wing", 30), ("heat lost across a ", "", 17)]
+    for i, (pre, post, score) in enumerate(hits):
+        y, cw = 94 + i * 23, 7.2
+        hx = 46 + len(pre) * cw
+        b.append(f'<g {anim("rise", 0.5, 1.7 + i * 0.14)}>'
+                 f'<text x="24" y="{y}" class="mono" font-size="12" fill="{T["muted"]}">{i + 1}</text>'
+                 f'<rect x="{hx - 2:.1f}" y="{y - 12}" width="{len(fixed) * cw + 4:.1f}" height="16" fill="{accent}" fill-opacity=".28"/>'
+                 f'<text x="46" y="{y}" class="mono" font-size="12" fill="{T["body"]}" xml:space="preserve">{pre}'
+                 f'<tspan fill="{T["text"]}">{fixed}</tspan>{post}</text>'
+                 f'<rect x="{W - 24 - score}" y="{y - 7}" width="{score}" height="5" fill="{accent}"/></g>')
+    return "".join(b), ""
+
+
+ART = {"ascii-studio-web": art_ascii, "Moola": art_moola, "laundry-board": art_uniwash, "docsearch": art_docsearch}
+
+
+def repo_card(name: str, accent_key: str, d: dict) -> str:
+    W, H = CARD_W, CARD_H
+    info = d["repos"][name]
+    title = TITLES.get(name, name)
+    desc = DESCRIPTIONS.get(name) or info["description"]
+    art, css = ART[name](d, T[accent_key])
+    b = [f'<clipPath id="card"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>'
+         f'<clipPath id="art"><rect width="{W}" height="{ART_H}"/></clipPath>'
+         f'<g clip-path="url(#card)"><g clip-path="url(#art)"><rect width="{W}" height="{ART_H}" fill="{T["panel"]}"/>{art}</g>'
+         f'<rect y="{ART_H}" width="{W}" height="1.5" fill="{T["line"]}"/></g>',
+         f'<text x="24" y="{ART_H + 37}" class="serif" font-size="29" fill="{T["text"]}">{escape(title)}</text>']
+    lang = LANG_OVERRIDE.get(name, info["language"])
+    if lang:
+        b.append(f'<text x="{W - 24}" y="{ART_H + 34}" text-anchor="end" class="mono" font-size="12" fill="{T["muted"]}">{escape(lang)}</text>'
+                 f'<rect x="{W - 24 - len(lang) * 7.2 - 15:.1f}" y="{ART_H + 25.5}" width="8" height="8" '
+                 f'fill="{LANG_COLORS.get(lang, T["muted"])}"/>')
+    for i, ln in enumerate(textwrap.wrap(desc, 52)[:2]):
+        b.append(f'<text x="24" y="{ART_H + 62 + i * 21}" class="serif" font-size="17.5" fill="{T["body"]}">{escape(ln)}</text>')
+    return svg(W, H, "".join(b), extra_css=css, label=f"{title}: {desc}")
 
 
 # ---------------------------------------------------------------- readme changelog
@@ -595,7 +760,7 @@ def main() -> None:
         (CARDS / f"stats{suffix}.svg").write_text(stats(d))
         (CARDS / f"graph{suffix}.svg").write_text(graph(d))
         for i, (name, accent) in enumerate(FEATURED):
-            (CARDS / f"repo-{name.lower()}{suffix}.svg").write_text(repo_card(name, accent, d["repos"][name], i))
+            (CARDS / f"repo-{name.lower()}{suffix}.svg").write_text(repo_card(name, accent, d))
     update_readme(d.get("commits", []))
     for f in sorted(CARDS.glob("*.svg")):
         print(f"{f.relative_to(ROOT)}  {f.stat().st_size // 1024} KB")

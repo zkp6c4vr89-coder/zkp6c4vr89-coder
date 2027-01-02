@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zkp6c4vr89-coder/ascii-studio-web"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-ascii-studio-web-light.svg" /><img src="./cards/repo-ascii-studio-web.svg" width="49%" alt="ascii-studio-web" /></picture></a>
-  <a href="https://github.com/zkp6c4vr89-coder/Moola"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-moola-light.svg" /><img src="./cards/repo-moola.svg" width="49%" alt="Moola" /></picture></a>
-  <a href="https://github.com/zkp6c4vr89-coder/laundry-board"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-laundry-board-light.svg" /><img src="./cards/repo-laundry-board.svg" width="49%" alt="laundry-board" /></picture></a>
-  <a href="https://github.com/zkp6c4vr89-coder/docsearch"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-docsearch-light.svg" /><img src="./cards/repo-docsearch.svg" width="49%" alt="docsearch" /></picture></a>
+  <a href="https://github.com/zkp6c4vr89-coder/ascii-studio-web"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-ascii-studio-web-light.svg" /><img src="./cards/repo-ascii-studio-web.svg" width="410" alt="ASCII Studio" /></picture></a>
+  <a href="https://github.com/zkp6c4vr89-coder/Moola"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-moola-light.svg" /><img src="./cards/repo-moola.svg" width="410" alt="Moola" /></picture></a>
+  <a href="https://github.com/zkp6c4vr89-coder/laundry-board"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-laundry-board-light.svg" /><img src="./cards/repo-laundry-board.svg" width="410" alt="Uniwash" /></picture></a>
+  <a href="https://github.com/zkp6c4vr89-coder/docsearch"><picture><source media="(prefers-color-scheme: light)" srcset="./cards/repo-docsearch-light.svg" /><img src="./cards/repo-docsearch.svg" width="410" alt="DocSearch" /></picture></a>
 </p>
 
 ### Working on now
